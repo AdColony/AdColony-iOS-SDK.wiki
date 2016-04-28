@@ -30,9 +30,16 @@ After calling configure, create an AdColonyInterstitialListener:
 }
 ```
 
-Next, request an interstitial:
+===
+####Requesting an interstitial####
 ```objc
-    [AdColony requestInterstitialInZone:kHookedOnWordsZoneID options:nil
+#import <AdColony/AdColony.h>
+
+@implementation ViewController
+
+/* Class body ... */
+-(void)requestInterstitial {
+    [AdColony requestInterstitialInZone:/* Zone ID */ options:nil
         success:^(AdColonyInterstitial* ad) {
             ad.open = ^{
                 NSLog(@"SDKTESTAPP: Ad opened");
@@ -40,6 +47,8 @@ Next, request an interstitial:
             ad.close = ^{
                 NSLog(@"SDKTESTAPP: Ad closed");
             };
+
+            _ad = ad;
         }
         failure:^(AdColonyAdRequestError* error) {
             NSLog(@"Request failed with error: %@", [error localizedDescription]);
@@ -48,8 +57,15 @@ Next, request an interstitial:
 ```
 
 ===
-####Step 3: Show the Interstitial Ad####
+####Showing the Interstitial Ad####
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate:
 ```objc
-[ad showWithPresentingViewController:self];
+#import <AdColony/AdColony.h>
+
+@implementation ViewController
+
+/* Class body ... */
+-(void)showInterstitial {
+    [_ad showWithPresentingViewController:self];
+}
 ```
