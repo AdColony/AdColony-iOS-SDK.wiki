@@ -9,14 +9,9 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `AdSupport.framework`  (Set to Optional)
 * `AudioToolbox.framework`
 * `AVFoundation.framework`
-* `CoreGraphics.framework`
-* `CoreMedia.framework`
 * `CoreTelephony.framework`
 * `EventKit.framework`
-* `EventKitUI.framework`
-* `MediaPlayer.framework`
 * `MessageUI.framework`
-* `QuartzCore.framework`
 * `Social.framework`  (Set to Optional)
 * `StoreKit.framework`  (Set to Optional)
 * `SystemConfiguration.framework`
