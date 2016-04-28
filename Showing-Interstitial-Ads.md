@@ -54,6 +54,7 @@ After calling configure, create an AdColonyInterstitialListener:
             NSLog(@"Request failed with error: %@", [error localizedDescription]);
         }
      ];
+}
 ```
 
 ===
