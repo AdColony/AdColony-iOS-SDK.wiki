@@ -31,7 +31,7 @@ After calling configure, create an AdColonyInterstitialListener:
 ```
 
 ===
-####Code Example - Requesting an interstitial####
+###Code Example - Requesting an interstitial###
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -58,7 +58,7 @@ After calling configure, create an AdColonyInterstitialListener:
 ```
 
 ===
-####Code Example - Showing the Interstitial####
+###Code Example - Showing the Interstitial###
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate:
 ```objc
 #import <AdColony/AdColony.h>
