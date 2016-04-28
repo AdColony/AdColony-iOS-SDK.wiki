@@ -2,5 +2,5 @@
 
 ###Contents###
 * [API Detils](http://cocoadocs.org/docsets/AdColony/2.5.0/Classes/AdColony.html)
-* [[Project Setup]]
+* [[Xcode Project Setup]]
 * [[Showing Interstitial Ads]]
