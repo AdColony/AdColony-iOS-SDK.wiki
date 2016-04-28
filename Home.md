@@ -1,6 +1,6 @@
 [[assets/logo-title.png|alt=AdColony Logo and Title]]
 
 ###Contents###
-* [API Detils](http://cocoadocs.org/docsets/AdColony/2.5.0/Classes/AdColony.html)
+* [API Details](http://cocoadocs.org/docsets/AdColony/2.5.0/Classes/AdColony.html)
 * [[Xcode Project Setup]]
 * [[Showing Interstitial Ads]]
