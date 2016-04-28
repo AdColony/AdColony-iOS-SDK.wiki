@@ -1,0 +1,1 @@
+AdColony interstitial ads are a video ad immediately followed by an endcard.
