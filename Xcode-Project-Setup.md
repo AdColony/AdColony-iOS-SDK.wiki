@@ -18,4 +18,4 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `WebKit.framework` (Set to Optional)
 
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
-* `-fobjc-arc`
+* `-ObjC`
