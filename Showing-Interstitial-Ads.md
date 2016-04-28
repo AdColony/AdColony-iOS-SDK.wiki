@@ -20,8 +20,8 @@ After calling configure, create an AdColonyInterstitialListener:
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     /* Method body ... */
 
-    [AdColony configureWithAppID:kHookedOnWordsAppID 
-                         zoneIDs:@[kHookedOnWordsZoneID] 
+    [AdColony configureWithAppID:/* App ID */ 
+                         zoneIDs:@[/* Zone ID */] 
                          options:nil
                       completion:^(NSArray<AdColonyZone*>* zones) {}
     ];
@@ -51,7 +51,7 @@ After calling configure, create an AdColonyInterstitialListener:
             _ad = ad;
         }
         failure:^(AdColonyAdRequestError* error) {
-            NSLog(@"Request failed with error: %@", [error localizedDescription]);
+            NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
         }
      ];
 }
