@@ -9,7 +9,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display an A
 4. Show the ad.
 
 ===
-####Configuring AdColony####
+###Code Example - Configuring AdColony###
 After calling configure, create an AdColonyInterstitialListener:
 ```objc
 #import <AdColony/AdColony.h>
@@ -31,7 +31,7 @@ After calling configure, create an AdColonyInterstitialListener:
 ```
 
 ===
-####Requesting an interstitial####
+####Code Example - Requesting an interstitial####
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -58,7 +58,7 @@ After calling configure, create an AdColonyInterstitialListener:
 ```
 
 ===
-####Showing the Interstitial####
+####Code Example - Showing the Interstitial####
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate:
 ```objc
 #import <AdColony/AdColony.h>
