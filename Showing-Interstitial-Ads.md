@@ -10,7 +10,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display an A
 
 ===
 ###Code Example - Configuring AdColony###
-After calling configure, create an AdColonyInterstitialListener:
+Configure the AdColony SDK using the app and zone IDs you created in the [control panel]()
 ```objc
 #import <AdColony/AdColony.h>
 
