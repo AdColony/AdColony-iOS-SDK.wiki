@@ -10,7 +10,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display an A
 
 ===
 ###Code Example - Configuring AdColony###
-Configure the AdColony SDK using the app and zone IDs you created in the [control panel](http://clients.adcolony.com)
+Configure the AdColony SDK using the app and zone IDs you created in the [control panel].(http://clients.adcolony.com)
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -59,7 +59,7 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 
 ===
 ###Code Example - Showing the Interstitial###
-Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate:
+Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate.
 ```objc
 #import <AdColony/AdColony.h>
 
