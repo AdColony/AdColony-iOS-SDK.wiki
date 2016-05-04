@@ -11,6 +11,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `AVFoundation.framework`
 * `CoreTelephony.framework`
 * `EventKit.framework`
+* `JavaScriptCore.framework`
 * `MessageUI.framework`
 * `Social.framework`  (Set to Optional)
 * `StoreKit.framework`  (Set to Optional)
