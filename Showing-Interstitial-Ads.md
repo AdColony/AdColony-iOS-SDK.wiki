@@ -21,7 +21,7 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
     /* Method body ... */
 
     [AdColony configureWithAppID:/* App ID */ 
-                         zoneIDs:@[/* Zone ID */] 
+                         zoneIDs:@[/* Zone IDs */] 
                          options:nil
                       completion:^(NSArray<AdColonyZone*>* zones) {}
     ];
