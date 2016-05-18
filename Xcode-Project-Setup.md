@@ -14,6 +14,8 @@ Copy `AdColony.framework` into your Xcode project and add it to all targets that
 
 Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture.  
 
+===
+###Linking the required dependencies###
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
 * `libz.1.2.5.tbd`
 * `AdColony.framework`
@@ -29,5 +31,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `SystemConfiguration.framework`
 * `WebKit.framework` (Set to Optional)
 
+===
+###Adding the necessary linker flags###
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
 * `-ObjC`
