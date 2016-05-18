@@ -1,4 +1,4 @@
-##Instructions##
+###Instructions###
 Integrating the AdColony SDK into your Xcode project requires a few tasks:
 1. Add the framework to your Xcode project.
 2. Link the required dependencies.
