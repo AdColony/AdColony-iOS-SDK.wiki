@@ -10,7 +10,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 5. Show the ad.
 
 ===
-###Example - Configuring your zone for rewards###
+###Example - Configuring Your Zone for Rewards###
 Set Zone Type to be Value Exchange/V4VC
 
 [[assets/v4vc-zone-config.png|alt=AdColony V4VC Zone Config]] 
@@ -42,7 +42,7 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 ```
 
 ===
-###Code Example - Requesting a rewarded interstitial###
+###Code Example - Requesting a Rewarded Interstitial###
 ```objc
 #import <AdColony/AdColony.h>
 
