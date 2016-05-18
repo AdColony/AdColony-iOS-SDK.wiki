@@ -9,6 +9,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 4. Request a rewarded interstitial from AdColony.
 5. Show the ad.
 6. Reward the user using your zone's reward handler.
+
 ===
 ###Example - Configuring your zone for rewards###
 Set Zone Type to be Value Exchange/V4VC  
