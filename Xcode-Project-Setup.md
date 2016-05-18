@@ -12,7 +12,9 @@ Integrating the AdColony SDK into your Xcode project requires a few tasks be com
 ###Adding the framework to your Xcode project###
 Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.  
 
-Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture.  
+Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture. 
+
+[[assets/architectures.png]] 
 
 ===
 ###Linking the required dependencies###
