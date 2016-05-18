@@ -5,13 +5,17 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
 2. Configure your zone for rewards.
-3. Configure AdColony with your app ID and zone ID.
+3. Configure the AdColony SDK with your app and zone IDs and set the zone's reward handler.
 4. Request a rewarded interstitial from AdColony.
 5. Show the ad.
-6. Reward the user using your zone's reward handler.
 
 ===
-###Code Example - Configuring AdColony with a Rewarded Zone###
+###Example - Configuring your zone for rewards###
+Set Zone Type to be Value Exchange/V4VC  
+
+[[assets/v4vc_zone_config.png|alt=AdColony V4VC Zone Config]]  
+===
+###Code Example - Configuring the SDK with a Rewarded Zone###
 Configure the AdColony SDK using the app and zone ID you created in the [control panel](http://clients.adcolony.com).
 ```objc
 #import <AdColony/AdColony.h>
@@ -64,7 +68,7 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 ```
 
 ===
-###Code Example - Showing the Interstitial###
+###Code Example - Showing the Rewarded Interstitial###
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate.
 ```objc
 #import <AdColony/AdColony.h>
