@@ -41,6 +41,8 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
 * `-ObjC`
 
+[[assets/linker-flags.png]]
+
 ===
 ###Configuring Supported Orientations###
 The AdColony SDK requires your app support all orientations globally. This requirement is in place because AdColony ads may be shown in any orientation, and our view controller needs your app to support that behavior. Please note that this requirement does not dictate that your app's interface support all orientations; you just have to override the global settings in your view controllers' `supportedInterfaceOrientations` method.
