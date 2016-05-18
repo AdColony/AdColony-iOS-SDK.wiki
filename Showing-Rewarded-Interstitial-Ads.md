@@ -17,7 +17,7 @@ Set Zone Type to be Value Exchange/V4VC
 [[assets/v4vc_zone_config.png|alt=AdColony V4VC Zone Config]]  
 
 ===
-###Code Example - Configuring AdColony with a Rewarded Zone###
+###Code Example - Configuring the sdk with a Rewarded Zone###
 Configure the AdColony SDK using the app and zone ID you created in the [control panel](http://clients.adcolony.com).
 ```objc
 #import <AdColony/AdColony.h>
