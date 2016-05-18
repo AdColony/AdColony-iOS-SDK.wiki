@@ -69,7 +69,7 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 ```
 
 ===
-###Code Example - Showing the Interstitial###
+###Code Example - Showing the Rewarded Interstitial###
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate.
 ```objc
 #import <AdColony/AdColony.h>
