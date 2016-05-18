@@ -4,7 +4,7 @@ AdColony interstitial ads are a video ad immediately followed by an endcard.
 Once you've performed the required [[Xcode Project Setup]], you can display an AdColony interstitial ad in your app in three easy steps:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
-2. Configure AdColony with your app ID and zone ID.
+2. Configure AdColony with your app and zone IDs.
 3. Request an interstitial from AdColony.
 4. Show the ad.
 
