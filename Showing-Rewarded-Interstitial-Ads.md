@@ -41,7 +41,7 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 ```
 
 ===
-###Code Example - Requesting an interstitial###
+###Code Example - Requesting a rewarded interstitial###
 ```objc
 #import <AdColony/AdColony.h>
 
