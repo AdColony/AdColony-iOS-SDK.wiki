@@ -11,6 +11,12 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 6. Reward the user using your zone's reward handler.
 
 ===
+###Example - Configuring your zone for rewards###
+Set Zone Type to be Value Exchange/V4VC  
+
+[[assets/logo-title.png|alt=AdColony Logo and Title]]
+
+===
 ###Code Example - Configuring AdColony with a Rewarded Zone###
 Configure the AdColony SDK using the app and zone ID you created in the [control panel](http://clients.adcolony.com).
 ```objc
