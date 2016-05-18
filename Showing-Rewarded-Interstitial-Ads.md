@@ -1,4 +1,4 @@
-Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, then SDK will grant the user virtual currency.
+Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, the SDK will grant the user virtual currency.
 
 ###Instructions###
 Once you've performed the required [[Xcode Project Setup]], you can display a rewarded AdColony interstitial ad and reward the user in six easy steps:
