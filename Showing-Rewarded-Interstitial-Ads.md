@@ -11,8 +11,8 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 6. Reward the user using your zone's reward handler.
 
 ===
-###Code Example - Configuring AdColony###
-Configure the AdColony SDK using the app and zone IDs you created in the [control panel](http://clients.adcolony.com).
+###Code Example - Configuring AdColony with a Rewarded Zone###
+Configure the AdColony SDK using the app and zone ID you created in the [control panel](http://clients.adcolony.com).
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -22,12 +22,13 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     /* Method body ... */
 
-    [AdColony configureWithAppID:kBeenuTestAppID zoneIDs:@[kBeenuTestV4VCAdWithSkipZoneID] options:options completion:^(NSArray<AdColonyZone*>* zones) {
+    [AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone ID */] options:options completion:^(NSArray<AdColonyZone*>* zones) {
         AdColonyZone* zone = [zones firstObject];
 
         /* Set the zone's reward handler block */
         zone.reward = ^(BOOL success, NSString* name, int amount) {
             NSLog(@"Reward with success: %@ name: %@ and amount: %d", success ? @"YES" : @"NO", name, amount);
+            [self rewardUser];
         };
     }];
 
