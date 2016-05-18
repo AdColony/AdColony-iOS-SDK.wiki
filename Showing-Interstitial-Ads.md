@@ -31,7 +31,7 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 ```
 
 ===
-###Code Example - Requesting an interstitial###
+###Code Example - Requesting an Interstitial###
 ```objc
 #import <AdColony/AdColony.h>
 
