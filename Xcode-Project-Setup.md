@@ -9,7 +9,7 @@ Integrating the AdColony SDK into your Xcode project requires a few tasks be com
 6. Configure the URL schemes the AdColony SDK uses.
 
 ===
-###Adding the framework to your Xcode project###
+###Adding the Framework to Your Xcode Project###
 Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.  
 
 Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture. 
@@ -37,7 +37,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 [[assets/frameworks.png]]
 
 ===
-###Adding the necessary linker flags###
+###Adding the Necessary Linker Flags###
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
 * `-ObjC`
 
