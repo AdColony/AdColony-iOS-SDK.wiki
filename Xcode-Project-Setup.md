@@ -33,6 +33,8 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `SystemConfiguration.framework`
 * `WebKit.framework` (Set to Optional)
 
+[[assets/frameworks.png]]
+
 ===
 ###Adding the necessary linker flags###
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
