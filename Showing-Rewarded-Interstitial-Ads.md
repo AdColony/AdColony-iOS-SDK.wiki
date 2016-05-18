@@ -22,11 +22,14 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     /* Method body ... */
 
-    [AdColony configureWithAppID:/* App ID */ 
-              zoneIDs:@[/* Zone IDs */] 
-              options:nil
-              completion:^(NSArray<AdColonyZone*>* zones) {}
-    ];
+    [AdColony configureWithAppID:kBeenuTestAppID zoneIDs:@[kBeenuTestV4VCAdWithSkipZoneID] options:options completion:^(NSArray<AdColonyZone*>* zones) {
+        AdColonyZone* zone = [zones firstObject];
+
+        /* Set the zone's reward handler block */
+        zone.reward = ^(BOOL success, NSString* name, int amount) {
+            NSLog(@"Reward with success: %@ name: %@ and amount: %d", success ? @"YES" : @"NO", name, amount);
+        };
+    }];
 
     return YES;
 }
