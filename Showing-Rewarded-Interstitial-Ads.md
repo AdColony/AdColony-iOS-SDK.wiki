@@ -1,4 +1,4 @@
-Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, then SDK will grant the user virtual currency.
+Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, the SDK will grant the user virtual currency.
 
 ###Instructions###
 Once you've performed the required [[Xcode Project Setup]], you can display a rewarded AdColony interstitial ad and reward the user in six easy steps:
@@ -11,7 +11,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 
 ===
 ###Example - Configuring your zone for rewards###
-Set Zone Type to be Value Exchange/V4VC  
+Set Zone Type to be Value Exchange/V4VC
 
 [[assets/v4vc_zone_config.png|alt=AdColony V4VC Zone Config]]  
 ===
@@ -41,7 +41,7 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 ```
 
 ===
-###Code Example - Requesting an interstitial###
+###Code Example - Requesting a rewarded interstitial###
 ```objc
 #import <AdColony/AdColony.h>
 

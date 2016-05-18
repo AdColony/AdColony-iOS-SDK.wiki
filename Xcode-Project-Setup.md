@@ -1,8 +1,21 @@
-##Installation##
-Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.
+###Instructions###
+Integrating the AdColony SDK into your Xcode project requires a few tasks be completed:  
 
-Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture.
+1. Add the framework to your Xcode project.
+2. Link the required dependencies.
+3. Add the necessary linker flags.
+4. Configure supported orientations.
+5. Configure App Transport Security (ATS) settings.
+6. Configure the URL schemes the AdColony SDK uses.
 
+===
+###Adding the framework to your Xcode project###
+Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.  
+
+Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture.  
+
+===
+###Linking the required dependencies###
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
 * `libz.1.2.5.tbd`
 * `AdColony.framework`
@@ -18,5 +31,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `SystemConfiguration.framework`
 * `WebKit.framework` (Set to Optional)
 
+===
+###Adding the necessary linker flags###
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
 * `-ObjC`
