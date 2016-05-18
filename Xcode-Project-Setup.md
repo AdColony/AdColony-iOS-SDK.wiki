@@ -59,8 +59,7 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 
 ===
 ###Configuring App Transport Security (ATS) Settings###
-###Disabling ATS###
-App Transport Security (ATS) requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. We are currently working with all of our partners in an effort to become ATS-compatible. At this time, however, we require that publishers disable ATS for AdColony. This can be done two ways; please see below.
+ATS requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. We are currently working with all of our partners in an effort to become ATS-compatible. At this time, however, we require that publishers disable ATS for AdColony. This can be done two ways; please see below.
 
 **Option 1**  
 The easiest way to turn off ATS for AdColony is to disable it for the entire application by adding the following entry to the app's plist:
