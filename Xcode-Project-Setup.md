@@ -38,11 +38,13 @@ The AdColony SDK uses class loading, so you'll need to add the following linker 
 
 ===
 ###Configuring Supported Orientations###
-The AdColony SDK requires that your app support all orientations globally. The easiest way to accomplish this is by selecting all orientations under the **General** tab of your Xcode target:
+The AdColony SDK requires your app support all orientations globally. This requirement is in place because AdColony ads may be shown in any orientation, and our view controller needs your app to support that behavior. Please note that this requirement does not dictate that your app's interface support all orientations; you just have to override the global settings in your view controllers' `supportedInterfaceOrientations` method.
+
+The easiest way to satisfy this requirement is by selecting all possible orientations under the **General** tab of your Xcode target:
 
 [[assets/supported-orientations-plist.png|alt=Select orientations in plist]]
 
-You can also override the `application:supportedInterfaceOrientationsForWindow:` method in your AppDelegate class:
+Note that you can also override the `application:supportedInterfaceOrientationsForWindow:` method in your AppDelegate class:
 
 ```objc
 #import <AdColony/AdColony.h>
