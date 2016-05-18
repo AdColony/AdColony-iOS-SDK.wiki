@@ -7,6 +7,7 @@ Integrating the AdColony SDK into your Xcode project requires a few tasks:
 5. Configure App Transport Security (ATS) settings.
 6. Configure the URL schemes the AdColony SDK uses.
 
+===
 ###Adding the framework to your Xcode project###
 Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.  
 
