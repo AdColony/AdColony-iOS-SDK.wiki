@@ -5,10 +5,9 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
 2. Configure your zone for rewards.
-3. Configure AdColony with your app ID and zone ID.
+3. Configure AdColony with your app ID and zone ID and set the zone's reward handler.
 4. Request a rewarded interstitial from AdColony.
 5. Show the ad.
-6. Reward the user using your zone's reward handler.
 
 ===
 ###Example - Configuring your zone for rewards###
