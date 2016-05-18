@@ -11,7 +11,7 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 
 ===
 ###Example - Configuring your zone for rewards###
-Set Zone Type to be Value Exchange/V4VC  
+Set Zone Type to be Value Exchange/V4VC
 
 [[assets/v4vc_zone_config.png|alt=AdColony V4VC Zone Config]]  
 ===
