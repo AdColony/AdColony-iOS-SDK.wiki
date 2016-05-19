@@ -51,7 +51,7 @@ The easiest way to satisfy this requirement is by selecting all possible orienta
 
 [[assets/supported-orientations-plist.png|alt=Select orientations in plist]]
 
-Note you can also override the `application:supportedInterfaceOrientationsForWindow:` method in your **AppDelegate** class:
+Note you can also override the `application:supportedInterfaceOrientationsForWindow:` method of your **AppDelegate** class:
 
 ```objc
 #import <AdColony/AdColony.h>
