@@ -42,10 +42,10 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
     [AdColony requestInterstitialInZone:/* Zone ID */ options:nil
         success:^(AdColonyInterstitial* ad) {
             ad.open = ^{
-                NSLog(@"SDKTESTAPP: Ad opened");
+                NSLog(@"Ad opened");
             };
             ad.close = ^{
-                NSLog(@"SDKTESTAPP: Ad closed");
+                NSLog(@"Ad closed");
             };
 
             _ad = ad;
