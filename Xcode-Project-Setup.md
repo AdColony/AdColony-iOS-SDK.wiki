@@ -40,6 +40,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 ###Adding the Necessary Linker Flags###
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
 * `-ObjC`
+* `-fobjc-arc`
 
 [[assets/linker-flags.png]]
 
