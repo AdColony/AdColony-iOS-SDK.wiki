@@ -2,6 +2,6 @@
 
 ###Contents###
 * [API Details](https://dl.dropboxusercontent.com/u/52513130/AdColony/SDK/3.0/Docs/html/index.html)
-* [[Xcode Project Setup]]
+* [[Project Setup]]
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
