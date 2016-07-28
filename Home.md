@@ -6,4 +6,3 @@
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[Showing Native Ads]]
-* [[Compass]]
