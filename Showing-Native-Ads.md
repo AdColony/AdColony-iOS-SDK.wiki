@@ -1,10 +1,10 @@
 **If you are interested in integrating Instant-Feed ads into your app, please contact us at support@adcolony.com. Due to the complex nature of its usage, Instant-Feed is currently only available to approved publishers.**
 
+[[assets/instant-feed-example.png|alt=Instant-Feed Integration Example]]
+
 AdColony Instant-Feed is a native ad unit (requires iOS 7.0 and above) that allows you to blend AdColony ads directly into your app’s content, closely matching the form and function of your existing user experience. Prior to Instant-Feed, all AdColony ads were displayed as full-screen interstitials. 
 
 Instant-Feed ads consist of two experiences: the first is the native experience where the AdColony SDK provides text, images, and a native video and engagement container that you use to construct your customized native ad experience. The second user experience is triggered if a user taps on the video container, at which point the AdColony SDK will display a full-screen interstitial ad automatically.
-
-[[assets/instant-feed-example.png|alt=Instant-Feed Integration Example]]
 
 ###Instructions###
 Once you've performed the required [[Project Setup]], you can display an AdColony Instant-Feed ads in your app by the following steps:
