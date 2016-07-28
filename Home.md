@@ -5,5 +5,5 @@
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
-* [[Showing Instant-Feed Ads]]
+* [[Showing Native Ads]]
 * [[Compass]]
