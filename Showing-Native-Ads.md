@@ -39,18 +39,51 @@ The sample app in our SDK package named AdColonyBasic demonstrates the configura
     return YES;
 }
 ```
-For most apps, the `application:didFinishLaunchingWithOptions:` method is the entry-point from `main`. This is where you'll configure AdColony using `configureWithAppID:zoneIDs:delegate:logging:` so that AdColony can start getting ads ready for display as soon as your app launches. It's important that you use *your* app's AdColony app ID and zone IDs, not the ones used by the sample apps. Don't forget to import the AdColony header.
+For most apps, the `application:didFinishLaunchingWithOptions:` method is the entry-point from `main`. This is where you'll configure AdColony using `configureWithAppID:zoneIDs:options:completion:` so that AdColony can start getting ads ready for display as soon as your app launches. It's important that you use *your* app's AdColony app ID and zone IDs, not the ones used by the sample apps. Don't forget to import the AdColony header!
 
 ###Code Example - Using the AdColonyNativeAdView###
 **ViewController.m**
 ```objc
 #import <AdColony/AdColony.h>
-#import <AdColony/AdColonyNativeAdView.h>
 
 @implementation ViewController
 /* Class body ... */
 
 - (void)buildPlacement {
+    [AdColony requestNativeAdViewInZone:kAdColonyZoneID size:CGSizeMake(300, 169) options:nil viewController:self
+        success:^(AdColonyNativeAdView* _Nonnull ad) {
+            NSLog(@"AdColony returned a valid native ad view for zone: %@", ad.zoneID);
+            
+            //Referencing the ad object from within one of its block-based handlers will cause a retain cycle
+            __weak AdColonyNativeAdView* weakAd = ad;
+            
+            //Native video start handler
+            ad.start = ^{
+                NSLog(@"AdColonyNativeAdView has started");
+            };
+            
+            //Native video finish handler
+            ad.finish = ^{
+                NSLog(@"AdColonyNativeAdView finished");
+            };
+            
+            //Native video open handler
+            ad.open = ^{
+                NSLog(@"AdColonyNativeAdView has opened");
+            };
+            
+            //Native ad close handler
+            ad.close = ^{
+                NSLog(@"AdColonyNativeAdView has closed");
+            };
+        }
+        failure:^(AdColonyAdRequestError* _Nonnull error) {
+            NSLog(@"AdColony returned an error: %@ with suggestion: %@", [error localizedDescription], [error localizedRecoverySuggestion]);
+            [self requestAd];
+        }
+     ];
+
+
     AdColonyNativeAdView* adView = [AdColony getNativeAdForZone:/* Zone ID */
                                        presentingViewController:self];
     if(adView) {
