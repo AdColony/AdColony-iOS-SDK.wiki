@@ -168,36 +168,6 @@ In order to comply with contractual requirements regarding implementation and va
 
 **Note:** For those also developing for Android, the Android SDK automatically manages start/resume and pause behavior on that platform.   
 
---
-
-**View Controller Visibility**  
-We recommend that you store pointers to any `AdColonyNativeAdView`s you create in an array in your view controller. Then just iterate over them when you need to pause the ads. When you need to resume ads, you should only resume ones that are currently visible on screen, as shown in the following example, which assumes usage of a `UITableViewController`.
-
-```objc
-#import <AdColony/AdColony.h>
-#import <AdColony/AdColonyNativeAdView.h>
-
-@implementation ViewController
-/* Class body ... */
-
-- (void)viewWillAppear:(BOOL)animated {
-    for(UITableViewCell* cell in [self.tableView visibleCells]) {
-    	AdColonyNativeAdView* adView = nil; /* TODO: App specific code to get the ad view for the cell ... */
-        [adView resume];
-    }
-}
-
-- (void)viewWillDisappear:(BOOL)animated {
-    for(AdColonyNativeAdView* adView in adViews) {
-        [adView pause];
-    }
-}
-```
-
---
-
-**Cell Re-use**  
-When a user is scrolling through a feed of content, that content is generally expected not to change unless a "refresh" action occurs. We believe this also applies to ads. Because the AdColony SDK might provide a new ad upon each request for an `AdColonyNativeAdView`, you should store the Instant-Feed ads you request outside of your `UITableViewCell`s so that you can maintain consistency across cell reuse. You should associate each `AdColonyNativeAdView` with the `NSIndexPath` where it first appeared in your table view, so that you can reuse the ad view in the same place if that row happens to come back on screen. Since you typically add the `AdColonyNativeAdView` as a subview of a cell, you will want to remove it from the cell's subviews when that cell is being reused.
-
+===
 ###Notes###
 The is a minimal example, please make note of the detailed comments in the `AdColonyNativeAdView.h` header file.
