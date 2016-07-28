@@ -18,6 +18,7 @@ Once you've performed the required [[Project Setup]], you can display an AdColon
 7. Insert the ad into your native user interface placement.
 8. Ensure that the native ad will pause and resume properly.
 
+===
 ###Code Example - Configuration###
 The sample app in our SDK package named AdColonyBasic demonstrates the configuration process, which works identically for Instant-Feed ads. 
 
@@ -42,6 +43,7 @@ The sample app in our SDK package named AdColonyBasic demonstrates the configura
 ```
 For most apps, the `application:didFinishLaunchingWithOptions:` method is the entry-point from `main`. This is where you'll configure AdColony using `configureWithAppID:zoneIDs:options:completion:` so that AdColony can start getting ads ready for display as soon as your app launches. It's important that you use *your* app's AdColony app ID and zone IDs, not the ones used by the sample apps. Don't forget to import the AdColony header!
 
+===
 ###Code Example - Obtaining an AdColonyNativeAdView###
 **ViewController.m**
 ```objc
@@ -90,13 +92,15 @@ For most apps, the `application:didFinishLaunchingWithOptions:` method is the en
 ```
 This code example illustrates how to obtain an `AdColonyNativeAdView` object using `[AdColony requestNativeAdViewInZone:size:options:viewController:success:failure:]`. You must pass a pointer to your UIViewController in which you will display the ad; in this example, that's `self`. It's important to note that not all ad requests succeed. In the case that the ad request is successful, the success block will be invoked. If the request fails, the failure block will be called. We recommend handling this situation by laying out your user interface as if there was no intention to display an ad. Do not leave a blank space in your user interface where the ad would have been displayed.
 
-###Code Example - Configuring the UI components of an AdColonyNativeAdView###
+===
+###Code Example - Configuring UI Components###
 **ViewController.m**
 ```objc
 #import <AdColony/AdColony.h>
 
 @implementation ViewController
 /* Class body ... */
+
 - (FeedCellAd *)createCellWithAdView:(AdColonyNativeAdView *)adView indexPath:(NSIndexPath *)indexPath {
     FeedCellAd *adCell = [_tableView dequeueReusableCellWithIdentifier:kFeedCellAd forIndexPath:indexPath];
     
@@ -124,12 +128,36 @@ This code example illustrates how to obtain an `AdColonyNativeAdView` object usi
 }
 ```
 
-This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title and description. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button.
+This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button. 
 
-Lastly, the example sets a frame size for the native ad in preparation to insert it into the user interface. The `AdColonyNativeAdView` is a subclass of `UIView` that includes all the necessary machinery to display the video component of the advertisement and the engagement button, so it's important that it is sized well. To help with this, the `AdColonyNativeAdView` class exposes a method to compute a recommended height that you should use to ensure that there is no unnecessary wasted space within the ad placement. Once this is done, your simply insert the `AdColonyNativeAdView` into the user interface alongside any other required `UILabel`s or `UIImageView`s that you need to display the rest of the ad content.
+===
+###Code Example - Pausing and Resuming###
+**ViewController.m**
+```objc
+#import <AdColony/AdColony.h>
 
-###Pausing and Resuming###
-Instant-Feed is designed for use within scrolling content on iOS. The intended user-experience is that the video will begin playing when first displayed, will pause when scrolled off screen, and will resume playing when scrolled back on screen. The `AdColonyNativeAdView` is able to determine when it first becomes visible to the user, so it will start playing automatically. Unfortunately, because of limitations with the APIs of `UITableView`s and `UIScrollView`s, _your_ code *must* handle cases where the `AdColonyNativeAdView` moves off screen and back on again. You also need to handle the case where your view controller containing `AdColonyNativeAdView`s disappears and reappears. Finally, you must take care when using re-usable `UITableViewCell`s.
+@implementation ViewController
+/* Class body ... */
+
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+    //Resume the ad if our table view is going to display it
+    if ([cell isKindOfClass:[FeedCellAd class]]) {
+        FeedCellAd* adCell = (FeedCellAd*)cell;
+        NSLog(@"Resuming ad view");
+        [adCell resume];
+    }
+}
+
+- (void)tableView:(UITableView *)tableView didEndDisplayingCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+    //Pause the ad if our table view has finished displaying it
+    if ([cell isKindOfClass:[FeedCellAd class]]) {
+        FeedCellAd* adCell = (FeedCellAd*)cell;
+        NSLog(@"Pausing ad view");
+        [adCell pause];
+    }
+}
+```
+Instant-Feed is designed for use within scrolling content on iOS. The intended user-experience is that the video will begin playing when first displayed, will pause when scrolled off screen, and will resume playing when scrolled back on screen. Unfortunately, because of limitations with the APIs of `UITableView`s and `UIScrollView`s, _your_ code *must* handle cases where the `AdColonyNativeAdView` moves off screen and back on again. You also need to handle the case where your view controller containing `AdColonyNativeAdView`s disappears and reappears. Whenever a cell or a view containing an `AdColonyNativeAdView` is scrolled off screen, you must call the `pause` method on the corresponding ad view. Likewise, whenever it is displayed back on screen, you must call the `resume` method. When using a `UITableViewController`, this is as simple as implementing the delegate methods in the example above.
 
 **Requirements**  
 In order to comply with contractual requirements regarding implementation and valid impressions, we require the following from Publishers:   
@@ -139,27 +167,6 @@ In order to comply with contractual requirements regarding implementation and va
 3. The video should pause as soon as > 50% of the pixels go out of the viewable area, in any direction.  
 
 **Note:** For those also developing for Android, the Android SDK automatically manages start/resume and pause behavior on that platform.   
-
-**Scrolling Ads On-Screen and Off-Screen**  
-Whenever a cell or a view containing an `AdColonyNativeAdView` is scrolled off screen, you must call the `pause` method on the corresponding ad view. Likewise, whenever it is scrolled back on screen, you must call the `resume` method. When using a `UITableViewController`, this is as simple as implementing the delegate methods in the following example.
-
-```objc
-#import <AdColony/AdColony.h>
-#import <AdColony/AdColonyNativeAdView.h>
-
-@implementation ViewController
-/* Class body ... */
-
-- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    AdColonyNativeAdView* adView = nil; /* TODO: App specific code to get the ad view for the cell ... */
-    [adView resume];
-}
-
-- (void)tableView:(UITableView *)tableView didEndDisplayingCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    AdColonyNativeAdView* adView = nil; /* TODO: App specific code to get the ad view for the cell ... */
-    [adView pause];	
-}
-```
 
 --
 
