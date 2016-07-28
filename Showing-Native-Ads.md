@@ -49,8 +49,8 @@ For most apps, the `application:didFinishLaunchingWithOptions:` method is the en
 @implementation ViewController
 /* Class body ... */
 
-- (void)buildPlacement {
-    [AdColony requestNativeAdViewInZone:kAdColonyZoneID size:CGSizeMake(300, 169) options:nil viewController:self
+- (void)requestNativeAd {
+    [AdColony requestNativeAdViewInZone:/* Zone ID */ size:CGSizeMake(300, 169) options:nil viewController:self
         success:^(AdColonyNativeAdView* _Nonnull ad) {
             NSLog(@"AdColony returned a valid native ad view for zone: %@", ad.zoneID);
             
@@ -59,57 +59,36 @@ For most apps, the `application:didFinishLaunchingWithOptions:` method is the en
             
             //Native video start handler
             ad.start = ^{
-                NSLog(@"AdColonyNativeAdView has started");
+                NSLog(@"AdColonyNativeAdView: %@ has started", weakAd);
             };
             
             //Native video finish handler
             ad.finish = ^{
-                NSLog(@"AdColonyNativeAdView finished");
+                NSLog(@"AdColonyNativeAdView: %@ has finished", weakAd);
             };
             
             //Native video open handler
             ad.open = ^{
-                NSLog(@"AdColonyNativeAdView has opened");
+                NSLog(@"AdColonyNativeAdView: %@ has opened", weakAd);
             };
             
             //Native ad close handler
             ad.close = ^{
-                NSLog(@"AdColonyNativeAdView has closed");
+                NSLog(@"AdColonyNativeAdView: %@ has closed", weakAd);
             };
+
+            //Add the new ad to a set of ready ads
+            [_adQueue addObject:ad];
         }
         failure:^(AdColonyAdRequestError* _Nonnull error) {
             NSLog(@"AdColony returned an error: %@ with suggestion: %@", [error localizedDescription], [error localizedRecoverySuggestion]);
             [self requestAd];
         }
      ];
-
-
-    AdColonyNativeAdView* adView = [AdColony getNativeAdForZone:/* Zone ID */
-                                       presentingViewController:self];
-    if(adView) {
-        /* Ad was available, gather ad placement info */
-        NSString* advertiserName = adView.advertiserName; // Required
-        UIImage* advertiserIcon = adView.advertiserIcon; // Optional
-        NSString* adTitle = adView.adTitle; // Optional
-        NSString* adDescription = adView.adDescription; // Optional
-
-        /* Set up the sponsored content indicator */
-        NSString* sponsoredMessage = @"Sponsored Content"; // Required
-
-        /* Style the ad's (optional) engagement button to match the app */
-        UIButton* engagementButton = adView.engagementButton;
-        if(engagementButton) {
-        	/* Adjust button background image, font color, etc. ... */
-        }
-
-        /* Adjust the size of the native ad view */
-        CGFloat adWidth = 300;
-        CGFloat adHeight = [adView recommendedHeightForWidth:adWidth];
-        adView.frame = CGRectMake(0, 0, adWidth, adHeight);
     }
 }
 ```
-This example does a lot of things corresponding to the steps outlined in the instructions. We'll go through them one at a time. First, it requests an `AdColonyNativeAdView` object using `[AdColony getNativeAdForZone:presentingViewController:]`. You must pass a pointer to your UIViewController in which you will display the ad; in this example, that's `self`. It's important to note that AdColony will sometimes return `nil` from this method when ads are not available, so your code _must_ be able to deal with this scenario. We recommend handling it by laying out your user interface as if there was no intention to display an ad. Do not leave a blank space in your user interface where the ad would have been displayed.
+This code example illustrates how to obtain an `AdColonyNativeAdView` object using `[AdColony requestNativeAdViewInZone:size:options:viewController:success:failure:]`. You must pass a pointer to your UIViewController in which you will display the ad; in this example, that's `self`. It's important to note that not all ad requests succeed. In the case that the ad request is successful, the success block will be invoked. If the request fails, the failure block will be called. We recommend handling this situation by laying out your user interface as if there was no intention to display an ad. Do not leave a blank space in your user interface where the ad would have been displayed.
 
 Next, the example gathers the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title and description. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button.
 
