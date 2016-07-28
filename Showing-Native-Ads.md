@@ -1,18 +1,18 @@
 **If you are interested in integrating Instant-Feed ads into your app, please contact us at support@adcolony.com. Due to the complex nature of its usage, Instant-Feed is currently only available to approved publishers.**
 
-AdColony Instant-Feed is a new native ad unit (requires iOS 7.0 and above) that allows you to blend AdColony ads directly into your app’s content, closely matching the form and function of your existing user experience. Prior to Instant-Feed, all AdColony ads were displayed as full-screen interstitials. 
+AdColony Instant-Feed is a native ad unit (requires iOS 7.0 and above) that allows you to blend AdColony ads directly into your app’s content, closely matching the form and function of your existing user experience. Prior to Instant-Feed, all AdColony ads were displayed as full-screen interstitials. 
 
 Instant-Feed ads consist of two experiences: the first is the native experience where the AdColony SDK provides text, images, and a native video and engagement container that you use to construct your customized native ad experience. The second user experience is triggered if a user taps on the video container, at which point the AdColony SDK will display a full-screen interstitial ad automatically.
 
 [[assets/instant-feed-example.png|alt=Instant-Feed Integration Example]]
 
 ###Instructions###
-Once you've performed the required [[Xcode Project Setup]], you can display an AdColony Instant-Feed ads in your app by the following steps:
+Once you've performed the required [[Project Setup]], you can display an AdColony Instant-Feed ads in your app by the following steps:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone IDs for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
 2. Don't forget to contact our support team at support@adcolony.com in order to get approval to use Instant-Feed and so that we can enable Instant-Feed in your zones.
 3. Add code that runs on app launch to configure AdColony with your app ID and zone ID.
-4. Add code to retrieve an `AdColonyNativeAdView` object, and insert it into your native user interface placement.
+4. Add code to request an `AdColonyNativeAdView` object, and insert it into your native user interface placement.
 5. Use the `AdColonyNativeAdView` object's API to retrieve the ad-specific information required to flesh out your placement.
 6. Insert a sponsored content indicator into your placement.
 7. Ensure that the native ad will pause and resume properly.
@@ -31,9 +31,11 @@ The sample app in our SDK package named AdColonyBasic demonstrates the configura
     /* Method body ... */
 
     [AdColony configureWithAppID:/* App ID */ 
-                         zoneIDs:@[/* Zone IDs */] 
-                        delegate:nil 
-                         logging:YES];
+              zoneIDs:@[/* Zone IDs */] 
+              options:nil
+              completion:^(NSArray<AdColonyZone*>* zones) {}
+    ];
+
     return YES;
 }
 ```
