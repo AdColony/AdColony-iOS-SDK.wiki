@@ -63,10 +63,6 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 -(UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
     return UIInterfaceOrientationMaskAll;
 }
-
--(BOOL)shouldAutorotate {
-    return YES;
-}
 ```
 
 ===
