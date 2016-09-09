@@ -21,15 +21,15 @@ Open **Target > Build Settings > Architectures** and confirm that your Xcode pro
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
 * `libz.1.2.5.tbd`
 * `AdColony.framework`
-* `AdSupport.framework`  (Set to Optional)
+* `AdSupport.framework`
 * `AudioToolbox.framework`
 * `AVFoundation.framework`
 * `CoreTelephony.framework`
-* `EventKit.framework` (Set to Optional)
-* `JavaScriptCore.framework`
+* `EventKit.framework`
+* `JavaScriptCore.framework` (Set to Optional)
 * `MessageUI.framework`
-* `Social.framework`  (Set to Optional)
-* `StoreKit.framework`  (Set to Optional)
+* `Social.framework`
+* `StoreKit.framework`
 * `SystemConfiguration.framework`
 * `WebKit.framework` (Set to Optional)
 
