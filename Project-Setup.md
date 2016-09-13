@@ -131,3 +131,5 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 <key>NSMotionUsageDescription </key>
 <string>Interactive ad controls</string>
 ```
+
+Please note that adding these keys is not necessary if your app is compiled with Xcode 7 (iOS 9 SDK).
