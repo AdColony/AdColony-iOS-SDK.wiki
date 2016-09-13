@@ -10,6 +10,7 @@ Integrating the AdColony SDK into your Xcode project requires a few tasks be com
 4. Configure supported orientations.
 5. Configure App Transport Security (ATS) settings.
 6. Configure the URL schemes the AdColony SDK uses.
+7. Configure privacy controls.
 
 ===
 ###Adding the Framework to Your Xcode Project###
