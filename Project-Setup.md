@@ -1,3 +1,6 @@
+###iOS 10###
+Please see [below](Project-Setup#configuring-privacy-controls) for iOS-10-related changes to our integration instructions.
+
 ###Instructions###
 Integrating the AdColony SDK into your Xcode project requires a few tasks be completed:  
 
@@ -21,15 +24,15 @@ Open **Target > Build Settings > Architectures** and confirm that your Xcode pro
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
 * `libz.1.2.5.tbd`
 * `AdColony.framework`
-* `AdSupport.framework`  (Set to Optional)
+* `AdSupport.framework`
 * `AudioToolbox.framework`
 * `AVFoundation.framework`
 * `CoreTelephony.framework`
-* `EventKit.framework` (Set to Optional)
-* `JavaScriptCore.framework`
+* `EventKit.framework`
+* `JavaScriptCore.framework` (Set to Optional)
 * `MessageUI.framework`
-* `Social.framework`  (Set to Optional)
-* `StoreKit.framework`  (Set to Optional)
+* `Social.framework`
+* `StoreKit.framework`
 * `SystemConfiguration.framework`
 * `WebKit.framework` (Set to Optional)
 
@@ -62,10 +65,6 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 
 -(UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
     return UIInterfaceOrientationMaskAll;
-}
-
--(BOOL)shouldAutorotate {
-    return YES;
 }
 ```
 
@@ -117,3 +116,20 @@ With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API,
     </array>
 </key>
 ```
+
+===
+###Configuring Privacy Controls###
+In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to prevent your app from crashing when the AdColony SDK uses these services, you will need to add the following entry to your apps plist:
+
+```xml
+<key>NSCalendarsUsageDescription</key>
+<string>Adding events</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Taking selfies</string>
+<key>NSCameraUsageDescription</key>
+<string>Taking selfies</string>
+<key>NSMotionUsageDescription </key>
+<string>Interactive ad controls</string>
+```
+
+Please note that adding these keys is not necessary if your app is compiled with Xcode 7 (iOS 9 SDK).
