@@ -81,3 +81,99 @@ Using the AdColonyInterstitial object passed back via the success handler, trigg
     [_ad showWithPresentingViewController:self];
 }
 ```
+
+===
+###Server-Side Rewards###
+To provide security for your virtual currency economy, AdColony issues callbacks which use message hashing for security directly to your servers that handle your virtual currency. In order to reward your users with the virtual currency rewarded by AdColony, you should create a callback URL on your game’s server system. AdColony will pass URL parameters to your game’s server via this URL, which are then used to update a user’s virtual currency balance in your system. <br><br>
+In AdColony we have an option to enable client­-side handling of virtual currency. Please note that use of this option is not advised because there is no way to create a secure client-­side virtual currency system. While we do our best to obfuscate our client­-side system, it is not possible to ensure its security. If you are unable to use a server to manage your virtual currency system, contact support@adcolony.com for usage guidelines.
+####Step 1####
+You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
+
+===
+####Step 2####
+You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:<br><br>
+
+[http://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[USER_ID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]<br><br>
+
+Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony, you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.<br><br>
+
+It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.<br><br>
+
+For your convenience, the following PHP with MySQL sample code illustrates how to access the URL parameters, perform an MD5 hash check, check for duplicate transactions, and how to respond appropriately from the URL:
+```php
+<?php
+
+    $MY_SECRET_KEY="Thiscomesfromadcolony.com";
+
+    $trans_id=mysql_real_escape_string($_GET['id']); 
+    $dev_id=mysql_real_escape_string($_GET['uid']); 
+    $amt=mysql_real_escape_string($_GET['amount']); 
+    $currency=mysql_real_escape_string($_GET['currency']); 
+    $verifier=mysql_real_escape_string($_GET['verifier']);
+    $custom_id = mysql_real_escape_string($_GET['custom_id']);
+
+    //verify hash 
+    $test_string="".$trans_id.$dev_id.$amt.$currency.$MY_SECRET_KEY.$custom_id; 
+    $test_result=md5($test_string);
+    if($test_result!=$verifier)
+    {
+      echo"vc_decline";
+      die; 
+    }
+
+    //check for a valid user 
+    $user_id=//get your internal user id from the device id here 
+    if(!$user_id)
+    {
+      echo"vc_decline";
+      die; 
+    }
+
+    //insert the new transaction 
+    $query="INSERT INTO AdColony_Transactions(id,amount,name,user_id,time)".
+      "VALUES($trans_id,$amt,'$currency',$user_id,UTC_TIMESTAMP())"; 
+    $result=mysql_query($query);
+    if(!$result)
+    {
+      //check for duplicate on insertion 
+      if(mysql_errno()==1062)
+      {
+        echo"vc_success";
+        die; 
+      }
+      //otherwise insert failed and AdColony should retry later 
+      else
+      {
+        echo"mysql error number".mysql_errno();
+        die; 
+      }
+    }
+    //award the user the appropriate amount and type of currency here 
+    echo"vc_success";
+
+?>
+```
+The MySQL database table referenced by the previous PHP sample can be created using the following code:
+```mysql
+CREATE TABLE `AdColony_Transactions` (
+`id` bigint(20) NOT NULL default '0',
+`amount` int(11) default NULL,
+`name` enum('Currency Name 1') default NULL, `user_id` int(11) default NULL,
+`time` timestamp NULL default NULL,
+PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+```
+To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.<br><br>
+After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
+
+===
+####Step 3####
+You must ensure your server's response is appropriate based on the result of the transaction:<br>
+* "vc_success"
+  * Transaction finished. Return this when the callback is received and user credited.
+* "vc_decline" or "vc_noreward"
+  * Transaction finished. Return this when the uid is not valid or the security check is not passed.
+* Anything else
+  * AdColony will periodically retry to contact your server with this transaction. This should only be used in the case of some error.
+
+**Note:** The only acceptable reasons to not reward a transaction are if the uid was invalid, the security check did not pass, or the transaction was a duplicate which was already rewarded.
