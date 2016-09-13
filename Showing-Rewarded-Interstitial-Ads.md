@@ -27,7 +27,7 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     /* Method body ... */
 
-    [AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone ID */] options:options completion:^(NSArray<AdColonyZone*>* zones) {
+    [AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone ID */] options:nil completion:^(NSArray<AdColonyZone*>* zones) {
         AdColonyZone* zone = [zones firstObject];
 
         /* Set the zone's reward handler block */
