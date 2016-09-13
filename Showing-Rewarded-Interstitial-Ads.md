@@ -89,7 +89,6 @@ In AdColony we have an option to enable client­-side handling of virtual curren
 ####Step 1####
 You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
-===
 ####Step 2####
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:<br><br>
 
@@ -166,7 +165,6 @@ PRIMARY KEY (`id`)
 To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.<br><br>
 After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
 
-===
 ####Step 3####
 You must ensure your server's response is appropriate based on the result of the transaction:<br>
 * "vc_success"
