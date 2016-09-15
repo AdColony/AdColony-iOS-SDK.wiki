@@ -1,5 +1,5 @@
 ###iOS 10###
-Please see [below](Project-Setup#configuring-privacy-controls) for iOS-10-related changes to our integration instructions.
+Please see [below](Xcode-Project-Setup#configuring-privacy-controls) for iOS-10-related changes to our integration instructions.
 
 ###Instructions###
 Integrating the AdColony SDK into your Xcode project requires a few tasks be completed:  
