@@ -1,7 +1,7 @@
 [[assets/logo-title.png|alt=AdColony Logo and Title]]
 
 ###Contents###
-* [API Details](https://dl.dropboxusercontent.com/u/52513130/AdColony/3.0/html/index.html)
+* [API Details](https://adcolony-www-common.s3.amazonaws.com/Appledoc/3.0.4/index.html)
 * [[Xcode Project Setup]]
 * [[Interstitial Ads Quick Start Quide]]
 * [[Rewarded Interstitial Ads Quick Start Guide]]
