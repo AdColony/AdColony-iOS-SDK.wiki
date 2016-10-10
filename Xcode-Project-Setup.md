@@ -71,35 +71,13 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 
 ===
 ###Configuring App Transport Security (ATS) Settings###
-With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. We are currently working with all of our partners in an effort to become ATS-compatible. At this time, however, we require that publishers disable ATS for AdColony. Please note that failure to follow our instructions for disabling App Transport Security (ATS) will result in ad-serving being disabled for your application.
-
-**Option 1**  
-The easiest way to turn off ATS for AdColony is to disable it for the entire application by adding the following entry to the app's plist:
+With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. To allow our ads access their associated assets on disk, our SDK requires some local networking to be performed over HTTP. The side effect of this being that developers need to add the following key to their plists:
 
 ```xml
 <key>NSAppTransportSecurity</key>
 <dict>
-    <key>NSAllowsArbitraryLoads</key>
+    <key> NSAllowsLocalNetworking</key>
     <true/>
-</dict>
-```
-
-**Option 2**  
-Disabling ATS for AdColony does not require that it be turned off for the entire application, however. In an effort to be aligned with Apple's recommendations around ATS, publishers may want to ensure their apps are as ATS-compliant as they can be. If you are one of those publishers, then Option 2 is what you want. To disable ATS for AdColony but keep it enabled for other domains, simply add the XML from Option 1 to your app's plist (which disables ATS for the entire application), and then add an exception for each domain known to be ATS-compliant. Please refer to the example below.
-
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSAllowsArbitraryLoads</key>
-    <true/>
-    <key>NSExceptionDomains</key>
-    <dict>
-        <key>example.com</key>
-        <dict>
-            <key>NSIncludesSubdomains</key>
-            <true/>
-        </dict>
-    </dict>
 </dict>
 ```
 
