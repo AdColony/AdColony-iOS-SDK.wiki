@@ -245,45 +245,6 @@ Handles processing commands and parsing a URI passed to it from opening up an ap
 }
 ```
 
-### Setup
-Retrieve the Deep Link scheme for your app from the AdColony Developer Portal under Settings > Message Settings > Deep Link Scheme (excluding "://"). This will be “your-scheme” in the code snippet blow.
-
-If you haven’t added the MessagingLaunchActivity yet, add the following activity to your AndroidManifest.xml:
-```java
-<activity android:name="com.adcolony.sdk.MessagingLaunchActivity">
-    <intent-filter>
-        <data android:scheme="your-scheme" />
-        <action android:name="android.intent.action.VIEW" />
-        <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.BROWSABLE" />
-    </intent-filter>
-</activity>
-```
-If you have already added the MessagingLaunchActivity to your AndroidManifest.xml, simply add the intent filter under that activity in order to handle deep links.
-
-### Callbacks
-* `onOpenUrl`
-This callback method is called when the SDK receives a deep link. The first parameter is the URI that was used to open the application, the second parameters is a map of the query parameters passed in the deep-link, and the third parameter is a boolean that indicates whether or not the URI was from AdColony.
-
-### Example
-```java
-public class MainActivity extends Activity {
-   @Override
-   protected void onCreate(Bundle savedInstanceState) {
-      super.onCreate(savedInstanceState);
-      AdColonyPubServicesCallbacks listener = new AdColonyPubServicesCallbacks() {
-         // implement any other methods that you require the callbacks for
-         @Override
-         public void onOpenUrl(Uri uri, Map<String, String> queryParams, boolean isAdColonyUri) {
-             // TODO: handle the uri in your app
-         }
-      };
-      AdColonyPubServices.addListener(listener);
-      // configure AdColony and setup the rest of the activity.
-   }
-}
-```
-
 ## VIP Ranks
 Developers can segment, target and reward users based on loyalty status called VIP Rank. Users earn VIP Rank based on developer-defined criteria, such as completing Achievements, making In-App Purchases, launching the app for consecutive days, or other custom stats within the app. VIP Rank can grant users with exclusive app content, such as Achievements and Rewards, along with bonus in-app currency granted alongside each purchase.
 
@@ -318,16 +279,19 @@ This is the current information exposed within the PubServices `VIPInformation` 
 * `RankPercentProgress`: Percent progress to next rank. Max rank, 1.0.
 * `TotalAchievementCount`: Number of achievements visible within the overlay, completed and uncompleted.
 * `PendingAchievementRedemptionCount`: Raw data exposed for developer use for fields not yet strongly typed.
+##### **Methods**
 
-#### Methods
-* `getVipInformation`: Returns the latest AdColonyPubServicesVIPInformation data. This data might change after significant events such as IAP purchases or achievement/event completions. It is best to query for the latest data before presenting it to the user. This is a synchronous call to retrieve cached information from the service.
+- **`getVIPInformation`**
+Returns the latest AdColonyPubServicesVIPInformation data. This data might change after significant events such as IAP purchases or achievement completion. It is best to query for the latest data before presenting it to the user. This is a synchronous call to retrieve cached information from the service.
 
-#### Callbacks
-* `onVIPInformationChanged`: This delegate method is called after the user’s VIP information has been changed. This can happen at any time and it’s up to the client how to propagate the message to its own user interface if appropriate.
+##### **Callbacks**
 
-#### Example
-```java
-AdColonyPubServicesVIPInformation vipInfo = AdColonyPubServices.getVIPInformation();
+- **`onVIPInformationChanged`**
+This delegate method is called after the user's VIP information has been changed. This can happen at any time and it's up to the client how to propogate the message to its own user interface if appropriate.
+
+##### **Example**
+```objc
+AdColonyPubServicesVIPInformation *vipInfo = [AdColonyPubServices getVIPInformation];
 float rankProgress = vipInfo.rankProgress;
 ```
 
