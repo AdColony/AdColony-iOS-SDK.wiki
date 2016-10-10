@@ -3,9 +3,9 @@
 ###Contents###
 * [API Details](https://dl.dropboxusercontent.com/u/52513130/AdColony/3.0/html/index.html)
 * [[Xcode Project Setup]]
-* [[Showing Interstitial Ads]]
-* [[Showing Rewarded Interstitial Ads]]
-* [[Showing Native Ads]]
+* [[Interstitial Ads Quick Start Guide]]
+* [[Rewarded Interstitial Ads Quick Start Guide]]
+* [[Native Ads Quick Start Guide]]
 * [[Compass Overview]]
 * [[Compass Messaging Quick Start Guide]]
 * [[Compass VIP Quick Start Guide]]
