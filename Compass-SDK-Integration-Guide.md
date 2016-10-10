@@ -16,32 +16,16 @@ This SDK integration guide covers all supported platforms. When necessary, there
 ##Installation and Initialization
 ####Installation
 1. Follow the same instructions for AdColony.
-2. If using the Push Messaging Service, add the following line to the dependencies block in the app module's build.gradle file:
-
-    ```compile 'com.google.android.gms:play-services-gcm:9.0.0'```
 
 ####Initialization
-All notifications and callbacks are handled from the single AdColonyPubServicesCallbacks class. We also recommend that there is a single implemented AdColonyPubServicesCallbacks class that receives all the notifications from the SDK. For example, the AdColonyPubServicesCallbacks class could be created in the project’s application ```onCreate()``` method, to make sure there is a single instance.
+To enable AdColony Compass for your app, AdColony must first be configured with your application's API key. On successful initialization, the delegate will be triggered when the service is available. The initParms is an optional parameter and used for special cases.
 
-In order to ensure that you receive all callbacks, the following code should be called before configure.
-    ```AdColonyPubServices.addListener(callbacks);```
+    // Must be first!
+    // Configure AdColony for Ads
+    [AdColony configureWithAppID:self.adcAppId zoneIDs:@[self.adcZone] delegate:self logging:FALSE];
 
-The SDK requires an Activity reference, so we recommend that the SDK configuration occurs in the ```onCreate()``` method in your Main Launcher Activity. Also, ```AdColony.configure()``` must be called before ```AdColonyPubServices.configure()```. See the example in an activity below:
-   ```java
-   public class MyActivity extends Activity{
-      private static final String APP_ID = "app-id-from-AdColony-dev-portal";
-      @Override
-      protected void onCreate(Bundle savedInstanceState) {
-         super.onCreate(savedInstanceState);
-         // Configure AdColony for Ads (must be first)
-         AdColony.configure(this, null, APP_ID, null);
-
-         // Configure AdColony for Publisher Services
-         AdColonyPubServices.configure(this, null);
-      }
-   }
-```
-In the example above, the second parameter in ```AdColonyPubServices.configure()``` is a map of initialization parameters. For most situations, an app just needs to pass null as this parameter, as it is handled internally during the configuration process. This parameter is only used in special situations. Also, in this example, the value of ```APP_ID``` can be obtained from the AdColony developer console.
+    // Configure AdColony for Publisher Services
+    [AdColonyPubServices configureWithInitParams:nil delegate:delegate];
 
 ## Stats
 
