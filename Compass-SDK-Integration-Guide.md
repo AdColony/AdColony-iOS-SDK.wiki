@@ -114,129 +114,74 @@ All Compass Messages allow users to tap and be directly taken to a corresponding
 
 Push messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
 
-#### Push Notifications Details
+To enable push notifications from Apple’s Push Notification servers, the developer must generate certificates that are used from an external server to communicate with Apple’s servers. These certificates are a security measure to ensure you are the only one who can inform Apple to send a push notification to your application.
 
-Push Messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
+**NOTE:** An explicit Application ID must be set up to receive push notifications. Compass does not recommend wildcard IDs.
 
-##### Push Setup Instructions:
+To ensure you have an App ID setup with push notifications enabled, within Xcode, click on your target’s Capabilities section and toggle Push Notifications to ON.
 
-###### 1. Setup Push From Google:
+**Configuring an iOS app for push notifications**
 
-1. Create a Google Cloud Application via the [Google Services Wizard](https://developers.google.com/mobile/add?platform=android&cntapi=gcm&cnturl=https:%2F%2Fdevelopers.google.com%2Fcloud-messaging%2Fandroid%2Fclient&cntlbl=Continue%20Adding%20GCM%20Support&%3Fconfigured%3Dtrue)
-2. Enable _Google Cloud Messaging(GCM)_ on the Choose and Configure Services screen of the Google Services Wizard
-3. Generate and download the _google-services.json_ configuration file.
+1. Go to Apple's Developer Member Center.
+1. Go to **Certificates, IDs & Profiles > Identifiers > App IDs** and find the App ID for your app.
+1. Select the Application and under **Application Services**, click **Edit** and scroll down to Push Notifications.
+1. Enable **Push Notifications**.
+1. In **Development SSL Certificate**, click **Create Certificate...** and follow the instructions to create a CSR.
+1. Repeat the steps 1-5 to generate a Production SSL Certificate.
+1. Next, click **Continue** and **Generate** your certificate using the CSR.
+1. Download the .CER file from Apple.
+1. You must upload the .CER file to the service.
+1. Open the certificate to add to your Keychain, paired with a private key.
+1. The Keychain Access displays.
+1. In Keychain Access, right-click on the push certificate for the correct application and select **Export**, save it as a .p12 file.
+1. Do not enter a password.
+1. Upload the file as the **Sandbox Certificate** in the **Message Settings** section of the AdColony PubServices developer portal.
 
-###### 2. Setup Push on AdColony Compass Portal
+**NOTE:** You will need to perform similar steps for a production certificate. You cannot send push notifications with a sandbox certificate to an application released in the App Store and you cannot send a push notification with a production certificate to an application not in the App Store.
 
-1. Go to the [Google Cloud Console API Manager](https://console.cloud.google.com/) and click Credentials.
-2. Copy the value of your Server key that was generated for your Google Cloud Messaging app.
-3. In the AdColony Compass developer console go to _Settings > Message Settings_.
-4. Enter the key from step 2 into the Production Key field and click _Save Production Key_.
+##### **Methods**
 
-###### 3. Enable Google Services in App:
+There are no callbacks within the delegate in the iOS implementation, all the methods should be called from the system delegate methods. The `handleRemoteNotification:action:callback:` method has an optional callback that is passed into the method.
 
-1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
-2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
-  `classpath 'com.google.gms:google-services:3.0.0'`
-3. In your app build.gradle file place the follow code at the root:
-`apply plugin: 'com.google.gms.google-services'`
-4. Add the following required dependencies to your app’s build.gradle file:
-```java 
-compile 'com.google.android.gms:play-services-ads:9.0.0'
-compile 'com.google.android.gms:play-services-gcm:9.0.0'
-```
-###### 4. Configure AndroidManifest.xml
-Add the following permissions:
-```java
-<permission android:name="your-package-name.permission.C2D_MESSAGE"
-            android:protectionLevel="signature"/>
-<uses-permission android:name="your-package-name.c2dm.permission.C2D_MESSAGE"/>
-```
-Include the following under the application element. Note: "your-package-name" is the name of your application package:
-```java
-<meta-data android:name="com.google.android.gms.version"
-           android:value="@integer/google_play_services_version"/>
+- **`registerForPushNotifications:`**
+Enables the application for push notifications. This will trigger a system call to  `application:didRegisterForRemoteNotificationsWithDeviceToken:`, where the specific device token should be registered with the service. You can skip this step if your application is already enabled for push notifications. However, you must register the device token with AdColony PubServices via `setPushNotificationDeviceToken` to receive push notifications from the service.
 
-<receiver android:name="com.google.android.gms.gcm.GcmReceiver"
-          android:exported="true"
-          android:permission="com.google.android.c2dm.permission.SEND" >
-    <intent-filter>
-        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-        <category android:name="your-package-name" />
-    </intent-filter>
-</receiver>
-<service
-    android:name="com.adcolony.sdk.AdColonyPubServicesPushGcmListenerService"
-    android:exported="false" >
-    <intent-filter>
-        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-    </intent-filter>
-</service>
-<service
-    android:name="com.adcolony.sdk.AdColonyPubServicesPushRegIdListenerService"
-    android:exported="false">
-    <intent-filter>
-        <action android:name="com.google.android.gms.iid.InstanceID" />
-    </intent-filter>
-</service>
-<service
-    android:name="com.adcolony.sdk.AdColonyPubServicesPushRegIdIntentService"
-    android:exported="false">
-</service>
-<activity android:name="com.adcolony.sdk.MessagingLaunchActivity">
-    <intent-filter>
-        <action android:name="com.adcolony.sdk.MessagingLaunchActivity.PUSH_ACTION" />
-        <category android:name="android.intent.category.DEFAULT" />
-    </intent-filter>
-</activity>
-```
-
-#### Methods
-* `registerForPushNotifications`
-Enables the application for push notifications. This starts the process of retrieving a registration token with the GCM push service in order to start receiving push notifications on this device. This must be called by the developer to start receiving AdColony Compass push notifications. The callback onPushRegistrationSuccess or onPushRegistrationFailure will be called to indicate the state of registering for the AdColony Push Notification Service.
-* `unregisterForPushNotifications`
+- **`unregisterForPushNotifications:`**
 This disables the application from receiving AdColony push notifications.
 
-#### Callbacks
-* `onPushNotificationReceived`
-AdColonyPubServicesCallbacks.onPushNotificationReceived is called when the SDK receives a push notification. The parameter pushNotification is an object that contains all the data for the received push notification.
-* `onPushRegistrationSuccess`
-This method is called when the SDK successfully registers the app with the GCM Service and obtains a push token. The push token is passed as the parameter to this callback.
+- **`setPushNotificationDeviceToken:`**
+Call setPushNotificationDeviceToken: with the most recent device token that AdColony supplies after receiving the token from `application:didRegisterForRemoteNotificationsWithDeviceToken:`.
 
-* `onPushRegistrationFailure`
-This method is called when the SDK fails to register the app with the GCM service. The parameter, exception, is the exception that causes the push registration to fail.
+- **`handleRemoteNotification:action:callback:`**
+AdColonyPubService handler for push notifications. This handles all the log activity and processes internal commands. AdColony does not process a push, if the push is not from AdColony.
 
-#### Example
-```java
-public class MainActivity extends Activity {
-   @Override
-   protected void onCreate(Bundle savedInstanceState) {
-      super.onCreate(savedInstanceState);
-      // any other necessary setup in onCreate of the Activity
-      // callbacks example:
-      AdColonyPubServicesCallbacks listener = new AdColonyPubServicesCallbacks() {
-         @Override
-         public void onPushRegistrationSuccess(String pushToken) {
-            Log.d("MainActivity", "Push Registration Successful. Token="+pushToken);
-         }
+##### **Example**
+```objc
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+   [AdColonyPubServices registerForPushNotifications:(AdColonyPubServicesPushTypeAlert | AdColonyPubServicesPushTypeSound | AdColonyPubServicesPushTypeBadge)];
+}
 
-         @Override
-         public void onPushRegistrationFailure(Exception exception) {
-            Log.e("MainActivity", "Error during push registration: "+exception);
-         }
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+   [AdColonyPubServices setPushNotificationDeviceToken:deviceToken];
+}
 
-         @Override
-         public void onPushNotificationReceived(
-                                 AdColonyPubServicesPushNotification pushNotification) {
-            Log.d("MainActivity", "Push notification: "+pushNotification.toString());
-         }
-      };
-      AdColonyPubServices.addListener(listener);
-      // register for Push Notifications
-      // The first parameter = null will use R.string.gcm_defaultSenderId value generated
-      // from the google-services.json file to register for Push Notifications
-      AdColonyPubServices.registerForPushNotifications(null);
-   }
+// iOS7+
+// If this method is available, it is called instead of application:didReceiveRemoteNotification:
+// To receive this notification when backgrounded, you must enabled background remote notifications in your application's capabilities.
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))completionHandler {
+    [AdColonyPubServices handleRemoteNotification:userInfo action:nil callback:^(AdColonyPubServicesPushNotification *pushNotification, BOOL handled) {
+        // Must be called when finished
+        completionHandler(UIBackgroundFetchResultNoData);
+    }];
+}
+
+// iOS8+
+// Action support
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forRemoteNotification:(NSDictionary *)notification completionHandler:(void (^)())completionHandler {
+    [AdColonyPubServices handleRemoteNotification:notification action:identifier callback:^(AdColonyPubServicesPushNotification *pushNotification, BOOL handled) {
+        // Must be called when finished
+        completionHandler();
+    }];
 }
 ```
 
