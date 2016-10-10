@@ -15,10 +15,10 @@ This SDK integration guide covers all supported platforms. When necessary, there
 
 ##Installation and Initialization
 
-####Installation
+###Installation
 1. Follow the same instructions for AdColony.
 
-####Initialization
+###Initialization
 To enable AdColony Compass for your app, AdColony must first be configured with your application's API key. On successful initialization, the delegate will be triggered when the service is available. The initParms is an optional parameter and used for special cases.
 
 ```objc
