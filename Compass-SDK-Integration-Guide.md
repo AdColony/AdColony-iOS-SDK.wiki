@@ -279,6 +279,7 @@ This is the current information exposed within the PubServices `VIPInformation` 
 * `RankPercentProgress`: Percent progress to next rank. Max rank, 1.0.
 * `TotalAchievementCount`: Number of achievements visible within the overlay, completed and uncompleted.
 * `PendingAchievementRedemptionCount`: Raw data exposed for developer use for fields not yet strongly typed.
+
 ##### **Methods**
 
 - **`getVIPInformation`**
@@ -308,13 +309,15 @@ Digital redemption should be treated like a standard in-app purchases. When an i
 
 It’s up to the developer to ensure the application supports the same digital items as what has been setup on the Developer Portal.
 
-### Callbacks
-* `onGrantDigitalProductItem`: This notification will be fired to inform the client that it can now grant the digital item to the user. The parameter, digitalItem, is the `AdColonyPubServicesDigitalItem` to be granted.
+##### **Callbacks**
 
-### Example
-```java
-@Override
-public void onGrantDigitalProductItem(AdColonyPubServicesDigitalItem digitalItem) {
+- **`onGrantDigitalProductItem`**
+This notification will be fired to inform the client that it can now grant the digital item to the user. The parameter, *digitalItem*, is the `AdColonyPubServicesDigitalItem` to be granted.
+
+##### **Example**
+
+```objc
+- (void)onGrantDigitalProductItem:(AdColonyPubServicesDigitalItem *)digitalItem {
     // Grant the item, make sure to pay attention to the quantity
 }
 ```
