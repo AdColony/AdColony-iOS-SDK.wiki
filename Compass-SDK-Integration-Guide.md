@@ -1,6 +1,6 @@
 This SDK integration guide covers all supported platforms. When necessary, there may be platform-specific sections.
 
-###Major Features
+##Major Features
 * [Installation and Initialization](#installation-and-initialization) - Initializing and configuring the AdColony SDK
 * [Stats](#stats) - Instrument application for desired stats (used for both segmentation and automation)
 * [Messaging](#messaging) - Native push notifications & custom in-app messaging (banners & modals)
@@ -14,34 +14,21 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [Usage Scenarios](#usage-scenarios) - Typical integration scenarios
 
 ##Installation and Initialization
-####Installation
+
+###Installation
 1. Follow the same instructions for AdColony.
-2. If using the Push Messaging Service, add the following line to the dependencies block in the app module's build.gradle file:
 
-    ```compile 'com.google.android.gms:play-services-gcm:9.0.0'```
+###Initialization
+To enable AdColony Compass for your app, AdColony must first be configured with your application's API key. On successful initialization, the delegate will be triggered when the service is available. The initParms is an optional parameter and used for special cases.
 
-####Initialization
-All notifications and callbacks are handled from the single AdColonyPubServicesCallbacks class. We also recommend that there is a single implemented AdColonyPubServicesCallbacks class that receives all the notifications from the SDK. For example, the AdColonyPubServicesCallbacks class could be created in the project’s application ```onCreate()``` method, to make sure there is a single instance.
+```objc
+// Must be first!
+// Configure AdColony for Ads
+[AdColony configureWithAppID:self.adcAppId zoneIDs:@[self.adcZone] delegate:self logging:FALSE];
 
-In order to ensure that you receive all callbacks, the following code should be called before configure.
-    ```AdColonyPubServices.addListener(callbacks);```
-
-The SDK requires an Activity reference, so we recommend that the SDK configuration occurs in the ```onCreate()``` method in your Main Launcher Activity. Also, ```AdColony.configure()``` must be called before ```AdColonyPubServices.configure()```. See the example in an activity below:
-   ```java
-   public class MyActivity extends Activity{
-      private static final String APP_ID = "app-id-from-AdColony-dev-portal";
-      @Override
-      protected void onCreate(Bundle savedInstanceState) {
-         super.onCreate(savedInstanceState);
-         // Configure AdColony for Ads (must be first)
-         AdColony.configure(this, null, APP_ID, null);
-
-         // Configure AdColony for Publisher Services
-         AdColonyPubServices.configure(this, null);
-      }
-   }
+// Configure AdColony for Publisher Services
+[AdColonyPubServices configureWithInitParams:nil delegate:delegate];
 ```
-In the example above, the second parameter in ```AdColonyPubServices.configure()``` is a map of initialization parameters. For most situations, an app just needs to pass null as this parameter, as it is handled internally during the configuration process. This parameter is only used in special situations. Also, in this example, the value of ```APP_ID``` can be obtained from the AdColony developer console.
 
 ## Stats
 
@@ -88,28 +75,26 @@ These methods mark the start and end of a round so that _per_round stats be be c
 * `onStatsRefreshed` : This notification is fired after the stats have been retrieved from the server. This can happen at various times and it’s up to the client how to propagate the message to its own user interface if appropriate. It’s possible that no changes in the stats have occurred between each callback.
 
 ####Code Example
-```java
-AdColonyPubServices.incrementStat("berries", 1);
-
-void startRound() {
-   AdColonyPubServices.markStartRound();
+```objc
+- (void)startRound {
+    [AdColonyPubServices markStartRound];
 }
 
-void fireWeapon() {
-   AdColonyPubServices.incrementStat("weapon_fires", 1);
+- (void)fireWeapon {
+    [AdColonyPubServices incrementStat:@"weapon_fires" value:1];
 }
 
-void spendCoins(int value) {
-   AdColonyPubServices.incrementStat("coins", -value);
+- (void)spendCoins:(NSInteger)value {
+    [AdColonyPubServices incrementStat:@"coins" value:-value];
 }
 
-void levelUp() {
-   level++;
-   AdColonyPubServices.setStat("level", level);
+- (void)levelUp {
+    level++;
+    [AdColonyPubServices setStat:@"level" value:level];
 }
 
-void endRound() {
-   AdColonyPubServices.markEndRound();
+- (void)endRound {
+    [AdColonyPubServices markEndRound];
 }
 ```
 
@@ -129,129 +114,74 @@ All Compass Messages allow users to tap and be directly taken to a corresponding
 
 Push messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
 
-#### Push Notifications Details
+To enable push notifications from Apple’s Push Notification servers, the developer must generate certificates that are used from an external server to communicate with Apple’s servers. These certificates are a security measure to ensure you are the only one who can inform Apple to send a push notification to your application.
 
-Push Messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
+**NOTE:** An explicit Application ID must be set up to receive push notifications. Compass does not recommend wildcard IDs.
 
-##### Push Setup Instructions:
+To ensure you have an App ID setup with push notifications enabled, within Xcode, click on your target’s Capabilities section and toggle Push Notifications to ON.
 
-###### 1. Setup Push From Google:
+**Configuring an iOS app for push notifications**
 
-1. Create a Google Cloud Application via the [Google Services Wizard](https://developers.google.com/mobile/add?platform=android&cntapi=gcm&cnturl=https:%2F%2Fdevelopers.google.com%2Fcloud-messaging%2Fandroid%2Fclient&cntlbl=Continue%20Adding%20GCM%20Support&%3Fconfigured%3Dtrue)
-2. Enable _Google Cloud Messaging(GCM)_ on the Choose and Configure Services screen of the Google Services Wizard
-3. Generate and download the _google-services.json_ configuration file.
+1. Go to Apple's Developer Member Center.
+1. Go to **Certificates, IDs & Profiles > Identifiers > App IDs** and find the App ID for your app.
+1. Select the Application and under **Application Services**, click **Edit** and scroll down to Push Notifications.
+1. Enable **Push Notifications**.
+1. In **Development SSL Certificate**, click **Create Certificate...** and follow the instructions to create a CSR.
+1. Repeat the steps 1-5 to generate a Production SSL Certificate.
+1. Next, click **Continue** and **Generate** your certificate using the CSR.
+1. Download the .CER file from Apple.
+1. You must upload the .CER file to the service.
+1. Open the certificate to add to your Keychain, paired with a private key.
+1. The Keychain Access displays.
+1. In Keychain Access, right-click on the push certificate for the correct application and select **Export**, save it as a .p12 file.
+1. Do not enter a password.
+1. Upload the file as the **Sandbox Certificate** in the **Message Settings** section of the AdColony PubServices developer portal.
 
-###### 2. Setup Push on AdColony Compass Portal
+**NOTE:** You will need to perform similar steps for a production certificate. You cannot send push notifications with a sandbox certificate to an application released in the App Store and you cannot send a push notification with a production certificate to an application not in the App Store.
 
-1. Go to the [Google Cloud Console API Manager](https://console.cloud.google.com/) and click Credentials.
-2. Copy the value of your Server key that was generated for your Google Cloud Messaging app.
-3. In the AdColony Compass developer console go to _Settings > Message Settings_.
-4. Enter the key from step 2 into the Production Key field and click _Save Production Key_.
+##### **Methods**
 
-###### 3. Enable Google Services in App:
+There are no callbacks within the delegate in the iOS implementation, all the methods should be called from the system delegate methods. The `handleRemoteNotification:action:callback:` method has an optional callback that is passed into the method.
 
-1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
-2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
-  `classpath 'com.google.gms:google-services:3.0.0'`
-3. In your app build.gradle file place the follow code at the root:
-`apply plugin: 'com.google.gms.google-services'`
-4. Add the following required dependencies to your app’s build.gradle file:
-```java 
-compile 'com.google.android.gms:play-services-ads:9.0.0'
-compile 'com.google.android.gms:play-services-gcm:9.0.0'
-```
-###### 4. Configure AndroidManifest.xml
-Add the following permissions:
-```java
-<permission android:name="your-package-name.permission.C2D_MESSAGE"
-            android:protectionLevel="signature"/>
-<uses-permission android:name="your-package-name.c2dm.permission.C2D_MESSAGE"/>
-```
-Include the following under the application element. Note: "your-package-name" is the name of your application package:
-```java
-<meta-data android:name="com.google.android.gms.version"
-           android:value="@integer/google_play_services_version"/>
+- **`registerForPushNotifications:`**
+Enables the application for push notifications. This will trigger a system call to  `application:didRegisterForRemoteNotificationsWithDeviceToken:`, where the specific device token should be registered with the service. You can skip this step if your application is already enabled for push notifications. However, you must register the device token with AdColony PubServices via `setPushNotificationDeviceToken` to receive push notifications from the service.
 
-<receiver android:name="com.google.android.gms.gcm.GcmReceiver"
-          android:exported="true"
-          android:permission="com.google.android.c2dm.permission.SEND" >
-    <intent-filter>
-        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-        <category android:name="your-package-name" />
-    </intent-filter>
-</receiver>
-<service
-    android:name="com.adcolony.sdk.AdColonyPubServicesPushGcmListenerService"
-    android:exported="false" >
-    <intent-filter>
-        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-    </intent-filter>
-</service>
-<service
-    android:name="com.adcolony.sdk.AdColonyPubServicesPushRegIdListenerService"
-    android:exported="false">
-    <intent-filter>
-        <action android:name="com.google.android.gms.iid.InstanceID" />
-    </intent-filter>
-</service>
-<service
-    android:name="com.adcolony.sdk.AdColonyPubServicesPushRegIdIntentService"
-    android:exported="false">
-</service>
-<activity android:name="com.adcolony.sdk.MessagingLaunchActivity">
-    <intent-filter>
-        <action android:name="com.adcolony.sdk.MessagingLaunchActivity.PUSH_ACTION" />
-        <category android:name="android.intent.category.DEFAULT" />
-    </intent-filter>
-</activity>
-```
-
-#### Methods
-* `registerForPushNotifications`
-Enables the application for push notifications. This starts the process of retrieving a registration token with the GCM push service in order to start receiving push notifications on this device. This must be called by the developer to start receiving AdColony Compass push notifications. The callback onPushRegistrationSuccess or onPushRegistrationFailure will be called to indicate the state of registering for the AdColony Push Notification Service.
-* `unregisterForPushNotifications`
+- **`unregisterForPushNotifications:`**
 This disables the application from receiving AdColony push notifications.
 
-#### Callbacks
-* `onPushNotificationReceived`
-AdColonyPubServicesCallbacks.onPushNotificationReceived is called when the SDK receives a push notification. The parameter pushNotification is an object that contains all the data for the received push notification.
-* `onPushRegistrationSuccess`
-This method is called when the SDK successfully registers the app with the GCM Service and obtains a push token. The push token is passed as the parameter to this callback.
+- **`setPushNotificationDeviceToken:`**
+Call setPushNotificationDeviceToken: with the most recent device token that AdColony supplies after receiving the token from `application:didRegisterForRemoteNotificationsWithDeviceToken:`.
 
-* `onPushRegistrationFailure`
-This method is called when the SDK fails to register the app with the GCM service. The parameter, exception, is the exception that causes the push registration to fail.
+- **`handleRemoteNotification:action:callback:`**
+AdColonyPubService handler for push notifications. This handles all the log activity and processes internal commands. AdColony does not process a push, if the push is not from AdColony.
 
-#### Example
-```java
-public class MainActivity extends Activity {
-   @Override
-   protected void onCreate(Bundle savedInstanceState) {
-      super.onCreate(savedInstanceState);
-      // any other necessary setup in onCreate of the Activity
-      // callbacks example:
-      AdColonyPubServicesCallbacks listener = new AdColonyPubServicesCallbacks() {
-         @Override
-         public void onPushRegistrationSuccess(String pushToken) {
-            Log.d("MainActivity", "Push Registration Successful. Token="+pushToken);
-         }
+##### **Example**
+```objc
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+   [AdColonyPubServices registerForPushNotifications:(AdColonyPubServicesPushTypeAlert | AdColonyPubServicesPushTypeSound | AdColonyPubServicesPushTypeBadge)];
+}
 
-         @Override
-         public void onPushRegistrationFailure(Exception exception) {
-            Log.e("MainActivity", "Error during push registration: "+exception);
-         }
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+   [AdColonyPubServices setPushNotificationDeviceToken:deviceToken];
+}
 
-         @Override
-         public void onPushNotificationReceived(
-                                 AdColonyPubServicesPushNotification pushNotification) {
-            Log.d("MainActivity", "Push notification: "+pushNotification.toString());
-         }
-      };
-      AdColonyPubServices.addListener(listener);
-      // register for Push Notifications
-      // The first parameter = null will use R.string.gcm_defaultSenderId value generated
-      // from the google-services.json file to register for Push Notifications
-      AdColonyPubServices.registerForPushNotifications(null);
-   }
+// iOS7+
+// If this method is available, it is called instead of application:didReceiveRemoteNotification:
+// To receive this notification when backgrounded, you must enabled background remote notifications in your application's capabilities.
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))completionHandler {
+    [AdColonyPubServices handleRemoteNotification:userInfo action:nil callback:^(AdColonyPubServicesPushNotification *pushNotification, BOOL handled) {
+        // Must be called when finished
+        completionHandler(UIBackgroundFetchResultNoData);
+    }];
+}
+
+// iOS8+
+// Action support
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forRemoteNotification:(NSDictionary *)notification completionHandler:(void (^)())completionHandler {
+    [AdColonyPubServices handleRemoteNotification:notification action:identifier callback:^(AdColonyPubServicesPushNotification *pushNotification, BOOL handled) {
+        // Must be called when finished
+        completionHandler();
+    }];
 }
 ```
 
@@ -259,9 +189,12 @@ public class MainActivity extends Activity {
 
 In-app messages display on the screen for a few seconds to notify the user of an important update, tip or reward through:
 * **Banner** - A banner size notification that displays in apps
-![in-app banner message](https://pubservices.adcolony.com/assets/docs/ui_notification_toast.png)
+
+[[assets/ui_notification_toast.png|alt=In-App Banner Example]]
+
 * **Modal** - A large overlay that displays in apps. This displays in the screen's center and is larger than the banner size.
-![in-app modal](https://pubservices.adcolony.com/assets/docs/ui_notification_modal.png)
+
+[[assets/ui_notification_modal.png|alt=In-App Modal Example]]
 
 The client can optionally defer when messages appear by turning off the display of notifications. This would be useful if you would like to prohibit notifications during gameplay. It is then the developer’s responsibility to re-enable when ready. Any outstanding notifications will be shown at that time. **The default behavior of the service is to display all queued notifications immediately.**
 
@@ -270,17 +203,9 @@ The client can optionally defer when messages appear by turning off the display 
 Sets which notifications are allowed from the service. This only applies to in-app messages, not push messages.
 
 #### Example
-```java
-private void updateNotificationsAllowed() {
-  EnumSet<AdColonyPubServices.NotificationType> mask = EnumSet.noneOf(AdColonyPubServices.NotificationType.class);
-  if (allowToasts) {
-     mask.add(AdColonyPubServices.NotificationType.TOAST);
-  }
-  if (allowModals) {
-     mask.add(AdColonyPubServices.NotificationType.MODAL);
-  }
-  AdColonyPubServices.setNotificationsAllowed(mask);
-}
+```objc
+// Enable all notifications
+[AdColonyPubServices setToastNotificationsAllowed:AdColonyPubServicesNotificationMaskAll];
 ```
 
 ## Deep Links
@@ -291,6 +216,34 @@ The Compass section of the AdColony Dashboard generates a custom scheme that dev
 Compass supports several built-in functions that will be executed by apps, such as opening an external URL or opening a specific Achievement page within the Compass Overlay. Developers may also use Deep Links to pass custom app commands, either within Messages or outside of the app. The SDK parses the URI and informs the app of a Deep Link with the query string parsed into a key-value map.
 
 What the application does with the deeplink is completely up to the developer. The Compass service facilitates a mechanism to pass these commands via push or in-app messaging.
+
+**Setup**
+
+Retrieve the Deep Link scheme for your app from the AdColony Developer Portal under `Settings > Message Settings > Deep Link Scheme (excluding "://")`.
+
+In your project settings, under URL Types, add the URL scheme to the types supported by your application.
+
+[[assets/ios_deep_link.png|alt=Deep Link Example]]
+
+Then, in your application delegate, make the call to `handleOpenURL:sourceApplication:callback:` to log and process the URL. *SourceApplication* may be `null`.
+
+##### **Methods**
+
+- **`handleOpenURL:sourceApplication:callback:`**
+Handles processing commands and parsing a URI passed to it from opening up an application from a URL. This will log the event and pass back a dictionary of the URL parameters if it was from an AdColony scheme. The urlParams will be `nil` in the case the scheme isn't from AdColony. This method will also return `FALSE` if the scheme isn't an AdColony scheme.
+
+##### **Example**
+```objc
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+    return [AdColonyPubServices handleOpenURL:url sourceApplication:sourceApplication callback:^(NSDictionary *urlParams) {
+        NSDictionary *deepLinkItem = @{@"url": url.description ? url.description : @"",
+                                       @"source_application": sourceApplication ? sourceApplication : @"",
+                                       @"params": urlParams ? urlParams : @{},
+                                       @"date_received": [NSDate date]};
+        NSLog(@"Deep link from callback: %@", deepLinkItem);
+    }];
+}
+```
 
 ### Setup
 Retrieve the Deep Link scheme for your app from the AdColony Developer Portal under Settings > Message Settings > Deep Link Scheme (excluding "://"). This will be “your-scheme” in the code snippet blow.
@@ -640,7 +593,7 @@ Compass also provides a method to retrieve and display a badge count within the 
 ### Showing the Overlay
 The Overlay is the main interface of the user’s VIP achievements and rewards for the application.
 
-![overlay](https://pubservices.adcolony.com/assets/docs/ui_overlay2.png)
+[[assets/ui_overlay2.png|alt=Compass Overlay Example]]
 
 The user should be able to access the Overlay from within your game. Our recommendation is to include a button somewhere within your existing storefront mentioning ‘VIP’ or ‘Rewards’.
 
