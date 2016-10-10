@@ -334,196 +334,65 @@ If the IAP product is not an in-game currency pack, the user will receive an awa
 
 If the IAP product is an in-game currency pack, the user will receive an award as a percentage of the currency pack quantity. This allows the user to receive a commensurate amount back even when developers offer currency packs at a non-linear scale. Send the amount of in-game currency within the product for `inGameCurrencyQuantityForProduct`.
 
-#### Methods
-* `grantRewardFromInAppPurchaseUse`: This method is used to grant a reward from the given IAP receipt. This receipt will be validated from a server. If the receipt has already been used or is invalid, no reward will be given. See `onInAppPurchaseRewardSuccess`.
-* _receipt_ - is the JSON receipt returned from the Google Play purchase object
-* _signature_ - is the signature from the Google Play purchase
-* _locale_ - result within getSkuDetails() for purchase
-* _priceMicro_ - result within getSkuDetails() for purchase
-* _inGameCurrencyQuantityForProduct_ - is an integer value representing the in-game value of the product. If the product is in-game currency, pass in the amount of currency granted. This will be used to give the users a percentage of this currency back as a bonus based on their VIP status. Passing 0 will cause any in-game currency reward to be based on the price of the item.
+##### **Methods**
 
-#### Examples
-_Receipt_ and _receiptSignature_ are those sent down from Google Play during the transaction. The parameter _secretKey_ can be found on the AdColony Compass Dashboard. _Locale_ and _priceMicro_ are values obtained from the `getSkuDetails()` method in the query inventory callback.
+- **`grantRewardFromInAppPurchase:receiptData:transactionId:inGameCurrencyQuantityForProduct:`**
+This receipt will internally be validated on AdColony Publisher Services backend. If the receipt has already been used or is invalid, no reward will be given. See: `[onInAppPurchaseRewardSuccess:inGameCurrencyBonus:]`
 
-##### IAB-Helper Example
-If the app utilizes Google’s IabHelper classes, these values will need to be manually pulled from the JSON string acquired by calling toString() on the getSkuDetails() method.
-```java
-Map<String, String> detailsMap = new HashMap<String, String>();
+    - *productId* - Product id of the item
+    - *base64ReceiptData* - Base-64 encoded string of the entire receipt data,
+    - *transactionId* - Unique transaction ID of the purchase, contained within SKPaymentTransaction object
+    - *inGameCurrencyQuantityForProduct* - If the product is in-game currency, pass in the amount of currency granted. This will be used to give the users a percentage of this currency back as a bonus based on their VIP status. Passing 0 will cause any in-game currency reward to be based on the price of the item
 
-IabHelper.QueryInventoryFinishedListener mQueryFinishedListener = new IabHelper.QueryInventoryFinishedListener() {
-  public void onQueryInventoryFinished(IabResult result, Inventory inv) {
-    String skuDetailsString = inv.getSkuDetails(sku).toString();
-    skuDetailsString = skuDetailsString.replace("SkuDetails:", "");
-    detailsMap.put(sku, skuDetailsString);
-  }
-}
+- **`grantRewardFromInAppPurchase:inGameCurrencyQuantityForProduct:`**
+Use this method as a helper to easily send the receipt information, *transaction* as a SKPaymentTransaction object. See: `[onInAppPurchaseRewardSuccess:inGameCurrencyBonus:]`
 
-IabHelper.OnIabPurchaseFinishedListener mPurchaseFinishedListener = new IabHelper.OnIabPurchaseFinishedListener() {
-  public void onIabPurchaseFinished(IabResult result, Purchase purchase) {
+    - *transaction* - Transaction object returned from StoreKit after purchase completes
+    - *inGameCurrencyQuantityForProduct* - If the product is in-game currency, pass in the amount of currency granted. This will be used to give the users a percentage of this currency back as a bonus based on their VIP status. Passing 0 will cause any in-game currency reward to be based on the price of the item.
 
-    // fetch the previously stored details.
-    String details = detailsMap.get(purchase.getSku());
-    JSONObject detailsJson = new JSONObject(details);;
-    String locale = detailsJson.optString("price_currency_code");
-    long priceMicro = detailsJson.optLong("price_amount_micros");
-    String receipt = purchase.getOriginalJson();
-    String receiptSignature = purchase.getSignature();
+##### **Example**
+```objc
+// Before finishing the transaction, notify the service.
+[AdColonyPubServices grantRewardFromInAppPurchase:productId
+                                      receiptData:base64ReceiptData
+                                    transactionId:transaction.transactionIdentifier
+                 inGameCurrencyQuantityForProduct:inGameCurrencyQuantityForProduct];
 
-    // If the IAP product is in-game currency, this should be the amount of currency
-    // granted by the purchase
-    int inGameCurrentQuantityForProduct = 0;
-
-    AdColonyPubServices.grantRewardFromInAppPurchaseGoogle(
-      receipt,
-      receiptSignature,
-      secretKey,
-      locale,
-      priceMicro,
-      inGameCurrentQuantityForProduct);
-  }
-}
-```
-
-##### Non IAB-Helper Implementation
-If the application is not using the IabHelper implementation provided by Google, the app will need to retrieve these values from the Bundle returned by Google Play for getSkuDetails().
-```java
-Map<String, Object> skuInfoMap = new Map<String, Object>();
-const int IN_APP_BILLING_VERSION = 3;
-
-// NOTE: This should only run on a background thread
-void retrieveProducts() {
-  // Your IAP product ids
-  ArrayList<String> skuList = new ArrayList<String>();
-
-  // Your secret key generated by the AdColony Compass Dashboard
-  String secretKey = ...;
-
-  Bundle querySkus = new Bundle();
-  querySkus.putStringArrayList(“ITEM_ID_LIST”, skuList);
-
-  Bundle skuDetails = mService.getSkuDetails(IN_APP_BILLING_VERSION, getPackageName(),
-                                             "inapp", querySkus);
-
-  int response = skuDetails.getInt("RESPONSE_CODE");
-  if (response == 0) {
-    ArrayList<String> responseList = skuDetails.getStringArrayList("DETAILS_LIST");
-
-    for (String thisResponse : responseList) {
-      Map<String, Object> skuMap = new HashMap<String, Object>();
-
-      JSONObject object = new JSONObject(thisResponse);
-      String locale = object.getString("price_currency_code");
-      long priceMicro = object.getLong("price_amount_micros");
-
-      skuMap.put("locale", locale);
-      skuMap.put("priceMicro", priceMicro);
-      skuInfoMap.put(sku, skuMap);
-    }
-  }
-}
-
-// Override the method in an Activity
-@Override
-protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-  super.onActivityResult(requestCode, resultCode, data);
-
-  if (requestCode == 1001) {
-    new Thread(new Runnable() {
-      public void run() {
-        handleIAPResponse(resultCode, data);
-      }
-    };
-  }
-}
-
-// NOTE: This should only run on a background thread
-void handleIAPResponse(resultCode, data) {
-  int responseCode = data.getIntExtra("RESPONSE_CODE", 0);
-  String purchaseData = data.getStringExtra("INAPP_PURCHASE_DATA");
-  String dataSignature = data.getStringExtra("INAPP_DATA_SIGNATURE");
-
-  if (resultCode == RESULT_OK) {
-    JSONObject jObject = new JSONObject(purchaseData);
-    String sku = jObject.getString("productId");
-
-    Map<String, Object> skuDetails = (Map<String, Object>) skuInfoMap.get(sku);
-    String locale = (String) skuDetails.get("locale");
-    long priceMicro = (Long) skuDetails.get("priceMicro");
-
-    // If the IAP product is in-game currency, this should be the amount of currency
-    // granted by the purchase, otherwise zero
-    int inGameCurrentQuantityForProduct = 0;
-
-    if (consumables.contains(sku)) {
-      // if the item is a consumable, it should be consumed before sending the grant
-      // reward request to service
-      int response = mService.consumePurchase(IN_APP_BILLING_VERSION, getPackageName(), token);
-      if (response == 0) {
-        AdColonyPubServices.grantRewardFromInAppPurchaseGoogle(purchaseData, dataSignature, secretKey, locale, priceMicro, inGameCurrentQuantityForProduct);
-      }
-    } else {
-      AdColonyPubServices.grantRewardFromInAppPurchaseGoogle(purchaseData, dataSignature, secretKey, locale, priceMicro, inGameCurrentQuantityForProduct);
-    }
-  }
-}
-```
-
-#### Handling the IAP Response
-The developer will receive callbacks about IAP purchases, it is important to handle the success callback to grant an additional inGameCurrencyBonus to the user based on the amount of the purchase and their VIP rank.
-
-##### Callbacks
-* `onInAppPurchaseRewardSuccess`: This notification is fired after an in-app purchase is made and a reward has been granted. An internal toast message will have been queued. It is recommended that toasts are enabled via setNotificationsAllowed() when allowing users to make purchases. The first parameter, productId, is the product ID for the purchase reward requested. The second parameter, inGameCurrencyBonus, is the additional quantity of in-game currency the user will expect based on their VIP rank.
-* `onInAppPurchaseRewardDidFail' :This notification is fired after an in-app purchase is made, AdColonyPubServices tried to grant a reward, but failed. The first parameter, productId, is the product ID for the purchase reward requested. The second parameter, error, provides details to the error occurred when trying to grant a reward.
-
-##### IAP Response Example
-```java
-@Override
-public void onInAppPurchaseRewardSuccess(String productId, int inGameCurrencyBonus) {
-    // Give bonus reward
-}
-
-@Override
-public void onInAppPurchaseRewardDidFail(String productId, String error) {
-    // Reward not given
-
-    // Can't complete the transaction, typically this is due to one of the following:
-    // Network failure, client or server down
-    // server cannot connect to Google Play
-    // new client receipt the server doesn't recognize
-    // invalid receipt sent
-    // duplicate reeipt sent
-    // Inspect the error for more details
-}
+// or use the helper method with an SKPaymentTransaction object:
+[AdColonyPubServices grantRewardFromInAppPurchase:skPaymentTransaction
+                 inGameCurrencyQuantityForProduct:inGameCurrencyQuantityForProduct];
 ```
 
 ## User Interface
 
-### Methods
-* `showOverlay`: This will only show the overlay if the service is in the correct application state for displaying a overlay to the user. The call will be ignored in all other cases. Developers should listen to the onServiceAvailabilityChanged delegate callback and check isServiceAvailable to determine when to show a button for the overlay.
-* `isServiceAvailable`: Returns whether or not the Compass service is currently available.
 
-### Callbacks
-* `onAvailabilityChanged` : This notification is fired when the service availability has changed either due to an initialization, network condition, or server status. This callback should be used to determine the AdColonyPubServices overlay button visibility.
-* `onOverlayVisibilityChanged`: This notification is fired when the overlay either appears or disappears. The developer could use this to determine when to pause the app if necessary when the overlay is opened or resume when the overlay is closed.
+##### **Methods**
 
-### Example
-```java
-public void PressOverlayButton() {
-    if (AdColonyPubServices.isServiceAvailable()) {
-        AdColonyPubServices.showOverlay();
+- **`showOverlay`**
+This will only show the overlay if the service is in the correct application state for displaying a overlay to the user. The call will be ignored in all other cases. Developers should listen to the `onServiceAvailabilityChanged` delegate callback and check `isServiceAvailable` to determine when to show a button for the overlay.
+
+- **`isServiceAvailable`**
+Returns whether or not the Compass service is currently available.
+
+##### **Callbacks**
+
+- **`onServiceAvailabilityChanged:error`**
+This should control ability to show Overlay button provided within the application.
+
+- **`onOverlayVisibilityChanged`**
+This notification is fired when the overlay either appears or disappears. The developer could use this to determine when to pause the app if necessary when the overlay is opened or resume when the overlay is closed.
+
+##### **Example**
+
+- (void)pressOverlayButton {
+    if ([AdColonyPubServices isServiceAvailable]) {
+        [AdColonyPubServices showOverlay];
     }
 }
 
-public class MyAdColonyPubServicesCallbacks implements AdColonyPubServicesCallbacks {
-
-    // Sample callback implementation
-
-    @Override
-    public void onAvailabilityChanged(AdColonyPubServices.ServiceAvailability connectionStatus) {
-        // Show or hide buttons, Overlay, etc.
-        // This method will return an enum value for the connection status
-        // See the JavaDocs for more information.
-    }
+- (void)onServiceAvailabilityChanged:(AdColonyPubServicesAvailability)availability error:(NSString *)error {
+    // Availability of the service has changed
+    // Show or hide buttons, Overlay, etc.
 }
 ```
 
