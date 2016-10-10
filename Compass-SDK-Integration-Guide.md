@@ -189,9 +189,12 @@ AdColonyPubService handler for push notifications. This handles all the log acti
 
 In-app messages display on the screen for a few seconds to notify the user of an important update, tip or reward through:
 * **Banner** - A banner size notification that displays in apps
-![in-app banner message](https://pubservices.adcolony.com/assets/docs/ui_notification_toast.png)
+
+[[assets/ui_notification_toast.png|alt=In-App Banner Example]]
+
 * **Modal** - A large overlay that displays in apps. This displays in the screen's center and is larger than the banner size.
-![in-app modal](https://pubservices.adcolony.com/assets/docs/ui_notification_modal.png)
+
+[[assets/ui_notification_modal.png|alt=In-App Modal Example]]
 
 The client can optionally defer when messages appear by turning off the display of notifications. This would be useful if you would like to prohibit notifications during gameplay. It is then the developer’s responsibility to re-enable when ready. Any outstanding notifications will be shown at that time. **The default behavior of the service is to display all queued notifications immediately.**
 
@@ -200,17 +203,9 @@ The client can optionally defer when messages appear by turning off the display 
 Sets which notifications are allowed from the service. This only applies to in-app messages, not push messages.
 
 #### Example
-```java
-private void updateNotificationsAllowed() {
-  EnumSet<AdColonyPubServices.NotificationType> mask = EnumSet.noneOf(AdColonyPubServices.NotificationType.class);
-  if (allowToasts) {
-     mask.add(AdColonyPubServices.NotificationType.TOAST);
-  }
-  if (allowModals) {
-     mask.add(AdColonyPubServices.NotificationType.MODAL);
-  }
-  AdColonyPubServices.setNotificationsAllowed(mask);
-}
+```objc
+// Enable all notifications
+[AdColonyPubServices setToastNotificationsAllowed:AdColonyPubServicesNotificationMaskAll];
 ```
 
 ## Deep Links
