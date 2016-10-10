@@ -22,12 +22,12 @@ This SDK integration guide covers all supported platforms. When necessary, there
 To enable AdColony Compass for your app, AdColony must first be configured with your application's API key. On successful initialization, the delegate will be triggered when the service is available. The initParms is an optional parameter and used for special cases.
 
 ```objc
-    // Must be first!
-    // Configure AdColony for Ads
-    [AdColony configureWithAppID:self.adcAppId zoneIDs:@[self.adcZone] delegate:self logging:FALSE];
+// Must be first!
+// Configure AdColony for Ads
+[AdColony configureWithAppID:self.adcAppId zoneIDs:@[self.adcZone] delegate:self logging:FALSE];
 
-    // Configure AdColony for Publisher Services
-    [AdColonyPubServices configureWithInitParams:nil delegate:delegate];
+// Configure AdColony for Publisher Services
+[AdColonyPubServices configureWithInitParams:nil delegate:delegate];
 ```
 
 ## Stats
@@ -76,26 +76,26 @@ These methods mark the start and end of a round so that _per_round stats be be c
 
 ####Code Example
 ```objc
-    - (void)startRound {
-        [AdColonyPubServices markStartRound];
-    }
+- (void)startRound {
+    [AdColonyPubServices markStartRound];
+}
 
-    - (void)fireWeapon {
-        [AdColonyPubServices incrementStat:@"weapon_fires" value:1];
-    }
+- (void)fireWeapon {
+    [AdColonyPubServices incrementStat:@"weapon_fires" value:1];
+}
 
-    - (void)spendCoins:(NSInteger)value {
-        [AdColonyPubServices incrementStat:@"coins" value:-value];
-    }
+- (void)spendCoins:(NSInteger)value {
+    [AdColonyPubServices incrementStat:@"coins" value:-value];
+}
 
-    - (void)levelUp {
-        level++;
-        [AdColonyPubServices setStat:@"level" value:level];
-    }
+- (void)levelUp {
+    level++;
+    [AdColonyPubServices setStat:@"level" value:level];
+}
 
-    - (void)endRound {
-        [AdColonyPubServices markEndRound];
-    }
+- (void)endRound {
+    [AdColonyPubServices markEndRound];
+}
 ```
 
 ## Messaging
