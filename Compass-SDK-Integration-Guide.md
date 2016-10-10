@@ -75,29 +75,27 @@ These methods mark the start and end of a round so that _per_round stats be be c
 * `onStatsRefreshed` : This notification is fired after the stats have been retrieved from the server. This can happen at various times and it’s up to the client how to propagate the message to its own user interface if appropriate. It’s possible that no changes in the stats have occurred between each callback.
 
 ####Code Example
-```java
-AdColonyPubServices.incrementStat("berries", 1);
+```objc
+    - (void)startRound {
+        [AdColonyPubServices markStartRound];
+    }
 
-void startRound() {
-   AdColonyPubServices.markStartRound();
-}
+    - (void)fireWeapon {
+        [AdColonyPubServices incrementStat:@"weapon_fires" value:1];
+    }
 
-void fireWeapon() {
-   AdColonyPubServices.incrementStat("weapon_fires", 1);
-}
+    - (void)spendCoins:(NSInteger)value {
+        [AdColonyPubServices incrementStat:@"coins" value:-value];
+    }
 
-void spendCoins(int value) {
-   AdColonyPubServices.incrementStat("coins", -value);
-}
+    - (void)levelUp {
+        level++;
+        [AdColonyPubServices setStat:@"level" value:level];
+    }
 
-void levelUp() {
-   level++;
-   AdColonyPubServices.setStat("level", level);
-}
-
-void endRound() {
-   AdColonyPubServices.markEndRound();
-}
+    - (void)endRound {
+        [AdColonyPubServices markEndRound];
+    }
 ```
 
 ## Messaging
