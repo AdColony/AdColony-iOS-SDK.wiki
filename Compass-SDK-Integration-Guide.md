@@ -13,19 +13,23 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [User Interface](#user-interface) - Provide access to Overlay from your application
 * [Usage Scenarios](#usage-scenarios) - Typical integration scenarios
 
-##Installation and Initialization
+###Installation and Initialization
 ####Installation
 1. Follow the same instructions for AdColony.
 
 ####Initialization
 To enable AdColony Compass for your app, AdColony must first be configured with your application's API key. On successful initialization, the delegate will be triggered when the service is available. The initParms is an optional parameter and used for special cases.
 
+```objc
     // Must be first!
     // Configure AdColony for Ads
     [AdColony configureWithAppID:self.adcAppId zoneIDs:@[self.adcZone] delegate:self logging:FALSE];
 
     // Configure AdColony for Publisher Services
     [AdColonyPubServices configureWithInitParams:nil delegate:delegate];
+```
+
+===
 
 ## Stats
 
