@@ -383,7 +383,7 @@ This should control ability to show Overlay button provided within the applicati
 This notification is fired when the overlay either appears or disappears. The developer could use this to determine when to pause the app if necessary when the overlay is opened or resume when the overlay is closed.
 
 ##### **Example**
-
+```objc
 - (void)pressOverlayButton {
     if ([AdColonyPubServices isServiceAvailable]) {
         [AdColonyPubServices showOverlay];
