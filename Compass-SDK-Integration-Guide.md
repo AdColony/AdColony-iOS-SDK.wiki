@@ -1,6 +1,6 @@
 This SDK integration guide covers all supported platforms. When necessary, there may be platform-specific sections.
 
-###Major Features
+##Major Features
 * [Installation and Initialization](#installation-and-initialization) - Initializing and configuring the AdColony SDK
 * [Stats](#stats) - Instrument application for desired stats (used for both segmentation and automation)
 * [Messaging](#messaging) - Native push notifications & custom in-app messaging (banners & modals)
@@ -13,7 +13,8 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [User Interface](#user-interface) - Provide access to Overlay from your application
 * [Usage Scenarios](#usage-scenarios) - Typical integration scenarios
 
-###Installation and Initialization
+##Installation and Initialization
+
 ####Installation
 1. Follow the same instructions for AdColony.
 
@@ -28,8 +29,6 @@ To enable AdColony Compass for your app, AdColony must first be configured with 
     // Configure AdColony for Publisher Services
     [AdColonyPubServices configureWithInitParams:nil delegate:delegate];
 ```
-
-===
 
 ## Stats
 
