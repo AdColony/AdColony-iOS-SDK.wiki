@@ -217,6 +217,34 @@ Compass supports several built-in functions that will be executed by apps, such 
 
 What the application does with the deeplink is completely up to the developer. The Compass service facilitates a mechanism to pass these commands via push or in-app messaging.
 
+**Setup**
+
+Retrieve the Deep Link scheme for your app from the AdColony Developer Portal under `Settings > Message Settings > Deep Link Scheme (excluding "://")`.
+
+In your project settings, under URL Types, add the URL scheme to the types supported by your application.
+
+[[assets/ios_deep_link.png|alt=Deep Link Example]]
+
+Then, in your application delegate, make the call to `handleOpenURL:sourceApplication:callback:` to log and process the URL. *SourceApplication* may be `null`.
+
+##### **Methods**
+
+- **`handleOpenURL:sourceApplication:callback:`**
+Handles processing commands and parsing a URI passed to it from opening up an application from a URL. This will log the event and pass back a dictionary of the URL parameters if it was from an AdColony scheme. The urlParams will be `nil` in the case the scheme isn't from AdColony. This method will also return `FALSE` if the scheme isn't an AdColony scheme.
+
+##### **Example**
+```objc
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+    return [AdColonyPubServices handleOpenURL:url sourceApplication:sourceApplication callback:^(NSDictionary *urlParams) {
+        NSDictionary *deepLinkItem = @{@"url": url.description ? url.description : @"",
+                                       @"source_application": sourceApplication ? sourceApplication : @"",
+                                       @"params": urlParams ? urlParams : @{},
+                                       @"date_received": [NSDate date]};
+        NSLog(@"Deep link from callback: %@", deepLinkItem);
+    }];
+}
+```
+
 ### Setup
 Retrieve the Deep Link scheme for your app from the AdColony Developer Portal under Settings > Message Settings > Deep Link Scheme (excluding "://"). This will be “your-scheme” in the code snippet blow.
 
@@ -565,7 +593,7 @@ Compass also provides a method to retrieve and display a badge count within the 
 ### Showing the Overlay
 The Overlay is the main interface of the user’s VIP achievements and rewards for the application.
 
-![overlay](https://pubservices.adcolony.com/assets/docs/ui_overlay2.png)
+[[assets/ui_overlay2.png|alt=Compass Overlay Example]]
 
 The user should be able to access the Overlay from within your game. Our recommendation is to include a button somewhere within your existing storefront mentioning ‘VIP’ or ‘Rewards’.
 
