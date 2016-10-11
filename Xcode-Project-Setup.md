@@ -104,9 +104,9 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 <key>NSCalendarsUsageDescription</key>
 <string>Adding events</string>
 <key>NSPhotoLibraryUsageDescription</key>
-<string>Taking selfies</string>
+<string>Taking pictures</string>
 <key>NSCameraUsageDescription</key>
-<string>Taking selfies</string>
+<string>Taking Pictures </string>
 <key>NSMotionUsageDescription </key>
 <string>Interactive ad controls</string>
 ```
