@@ -8,7 +8,7 @@ Instant-Feed ads consist of two experiences: the first is the native experience 
 
 ===
 ###Instructions###
-Once you've performed the required [[Project Setup]], you can display an AdColony Instant-Feed ads in your app by the following steps:
+Once you've performed the required [[Xcode Project Setup]], you can display an AdColony Instant-Feed ads in your app by the following steps:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone IDs for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
 2. Don't forget to contact our support team at support@adcolony.com in order to get approval to use Instant-Feed and so that we can enable Instant-Feed in your zones.
