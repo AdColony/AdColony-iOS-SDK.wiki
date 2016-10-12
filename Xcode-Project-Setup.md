@@ -14,7 +14,7 @@ If you would like to install an older version of the SDK, and it is available in
 pod 'AdColony'
 ```
 
-Please see [below](Xcode-Project-Setup#configuring-app-transport-security-(ats)-settings) for additional integration requirements.
+Please see [below](Xcode-Project-Setup#configuring-supported-orientations) for additional integration requirements.
 
 ##Non-CocoaPods Installation##
 Integrating the AdColony SDK directly into your Xcode project requires a few tasks be completed:  
