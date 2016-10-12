@@ -16,7 +16,7 @@ pod 'AdColony'
 
 Please see [below](Xcode-Project-Setup#configuring-app-transport-security-(ats)-settings) for additional integration requirements.
 
-###Non-CocoaPods Installation###
+##Non-CocoaPods Installation##
 Integrating the AdColony SDK directly into your Xcode project requires a few tasks be completed:  
 
 1. Add the framework to your Xcode project.
