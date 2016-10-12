@@ -1,8 +1,23 @@
 ###iOS 10###
 Please see [below](Xcode-Project-Setup#configuring-privacy-controls) for iOS-10-related changes to our integration instructions.
 
-###Instructions###
-Integrating the AdColony SDK into your Xcode project requires a few tasks be completed:  
+##CocoaPods Installation##
+The easiest way to integrate AdColony into your Xcode project is through [CocoaPods](https://cocoapods.org). To get the latest version of our SDK, all you need to do is add the following to your project's Podfile:
+
+```
+pod 'AdColony'
+```
+
+If you would like to install an older version of the SDK, and it is available in the [CocoaPod repository](https://github.com/CocoaPods/Specs/tree/master/Specs/AdColony), you can specify the distinct version number in your Podfile:
+
+```
+pod 'AdColony'
+```
+
+Please see [below](Xcode-Project-Setup#configuring-app-transport-security-(ats)-settings) for additional integration requirements.
+
+#####Non-CocoaPods Installation#####
+Integrating the AdColony SDK directly into your Xcode project requires a few tasks be completed:  
 
 1. Add the framework to your Xcode project.
 2. Link the required dependencies.
