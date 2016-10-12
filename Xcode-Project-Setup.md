@@ -1,4 +1,4 @@
-###iOS 10###
+#iOS 10#
 Please see [below](Xcode-Project-Setup#configuring-privacy-controls) for iOS-10-related changes to our integration instructions.
 
 ##CocoaPods Installation##
