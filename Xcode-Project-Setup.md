@@ -50,6 +50,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `Social.framework`
 * `StoreKit.framework`
 * `SystemConfiguration.framework`
+* `WatchConnectivity.framework` (Set to Optional)
 * `WebKit.framework` (Set to Optional)
 
 
