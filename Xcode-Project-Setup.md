@@ -114,7 +114,7 @@ With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API,
 
 ===
 ###Configuring Privacy Controls###
-In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to prevent your app from crashing when the AdColony SDK uses these services, you will need to add the following entry to your apps plist:
+In iOS 10, Apple extends the scope of its privacy controls by requiring advertisers to declare the potential use of a user’s camera, calendar, photo library, etc. in the plist, ahead of time. As always, the user would still be prompted to confirm permission to use any of such features, for each request. To ensure the best possible user experience when the AdColony SDK uses these features, we strongly recommend you to add the following entries to your app’s plist:
 
 ```xml
 <key>NSCalendarsUsageDescription</key>
