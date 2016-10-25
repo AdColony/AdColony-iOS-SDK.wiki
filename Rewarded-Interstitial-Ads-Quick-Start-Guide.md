@@ -92,7 +92,27 @@ To enable server-side rewards for your zone, you must disable the client-side se
 [[assets/server-side-rewards.png|alt=Server-side Zone Config]]
 
 ####Step 2 - Creating a callback URL####
-You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
+You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Note that this does not mean your callback URL cannot be over HTTPS. It just means there must not be a login (or something to that effect) via header or otherwise.
+
+The 3.x AdColony SDK is ATS-compatible. Therefor, we do not require the app to allow arbitrary loads in the plist. If your callback URL is HTTP-based, however, you will need to add an exception to your plist that excludes it from the restrictions of ATS:
+
+```xml
+<key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>YOUR_DOMAIN</key>
+	    <dict>
+		<key>NSIncludesSubdomains</key>
+		<true/>
+		<key>NSExceptionsAllowsInsecureHTTPLoads</key>
+		<true/>
+	</dict>
+    </dict>
+</dict>
+```
+
+Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
 ####Step 3 - Handling the AdColony Callbacks####
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:  
