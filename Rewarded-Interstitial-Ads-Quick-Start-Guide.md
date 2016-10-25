@@ -98,18 +98,18 @@ The 3.x AdColony SDK is ATS-compatible. Therefor, we do not require the app to a
 
 ```xml
 <key>NSAppTransportSecurity</key>
-    <dict>
+<dict>
         <key>NSExceptionDomains</key>
-            <dict>
-                <key>YOUR_DOMAIN</key>
-	            <dict>
-		        <key>NSIncludesSubdomains</key>
-		        <true/>
-		        <key>NSExceptionsAllowsInsecureHTTPLoads</key>
-		        <true/>
-	            </dict>
-            </dict>
-    </dict>
+	<dict>
+		<key>YOUR_DOMAIN</key>
+		<dict>
+			<key>NSIncludesSubdomains</key>
+			<true/>
+			<key>NSExceptionsAllowsInsecureHTTPLoads</key>
+			<true/>
+		</dict>
+	</dict>
+</dict>
 ```
 
 Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
