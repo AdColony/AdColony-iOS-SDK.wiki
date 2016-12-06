@@ -15,15 +15,16 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 #import <AdColony/AdColony.h>
 
 @implementation AppDelegate
+
 /* Class body ... */
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     /* Method body ... */
 
     [AdColony configureWithAppID:/* App ID */ 
-              zoneIDs:@[/* Zone IDs */] 
-              options:nil
-              completion:^(NSArray<AdColonyZone*>* zones) {}
+                         zoneIDs:@[/* Zone IDs */] 
+                         options:nil
+                      completion:^(NSArray<AdColonyZone*>* zones) {}
     ];
 
     return YES;
@@ -38,6 +39,7 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 @implementation ViewController
 
 /* Class body ... */
+
 -(void)requestInterstitial {
     [AdColony requestInterstitialInZone:/* Zone ID */ options:nil
         success:^(AdColonyInterstitial* ad) {
@@ -66,6 +68,7 @@ Using the AdColonyInterstitial object passed back via the success handler, trigg
 @implementation ViewController
 
 /* Class body ... */
+
 -(void)showInterstitial {
     [_ad showWithPresentingViewController:self];
 }
