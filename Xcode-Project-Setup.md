@@ -109,13 +109,12 @@ With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API,
 
 ```xml
 <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>fb</string>
-        <string>instagram</string>
-        <string>tumblr</string>
-        <string>twitter</string>
-    </array>
-</key>
+<array>
+    <string>fb</string>
+    <string>instagram</string>
+    <string>tumblr</string>
+    <string>twitter</string>
+</array>
 ```
 
 ===
