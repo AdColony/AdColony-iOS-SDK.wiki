@@ -123,13 +123,13 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 
 ```xml
 <key>NSCalendarsUsageDescription</key>
-<string>Adding events</string>
+<string>Some ad content may create a calendar event.</string>
 <key>NSPhotoLibraryUsageDescription</key>
-<string>Taking pictures</string>
+<string>Some ad content may require access to the photo library.</string>
 <key>NSCameraUsageDescription</key>
-<string>Taking Pictures </string>
-<key>NSMotionUsageDescription </key>
-<string>Interactive ad controls</string>
+<string>Some ad content may access camera to take picture.</string>
+<key>>NSMotionUsageDescription</key>
+<string>Some ad content may require access to accelerometer for interactive ad experience.</string>
 ```
 
 Please note that adding these keys is not necessary if your app is compiled with Xcode 7 (iOS 9 SDK).
