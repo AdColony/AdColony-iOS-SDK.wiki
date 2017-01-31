@@ -14,17 +14,17 @@ Once an app has been created, please e-mail the AdColony App ID to support@adcol
 
 ### Step 4: Create a message
 
-Open the Messaging tab
-Click “Setup New Message”
-Enter your Message Title in place of the text “Untitled Message”
-Select Banner Message on the right
-Create and Customize Your Message
-Select “One-Time” for the type of delivery
-Select “Activate”
+- Open the Messaging tab
+- Click “Setup New Message”
+- Enter your Message Title in place of the text “Untitled Message”
+- Select Banner Message on the right
+- Create and Customize Your Message
+- Select “One-Time” for the type of delivery
+- Select “Activate”
 
 Learn more about Messages in the [[Compass SDK Integration Guide]]
 
 ### Step 5: Test the message
 
-Check the device’s notification center to view push notifications
-Launch the app to view in-app messages
+- Check the device’s notification center to view push notifications
+- Launch the app to view in-app messages
