@@ -110,7 +110,7 @@ In-App Modal Messages are larger displays that can vary in size, from a small bo
 
 All Compass Messages allow users to tap and be directly taken to a corresponding page within the Compass Overlay or deep linked to a specific location within the app.
 
-*NOTE:* In-app messages will only be shown after some communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push notifications.
+**NOTE:** In-app messages will only be shown after some communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push notifications.
 
 ### Push Notifications
 
