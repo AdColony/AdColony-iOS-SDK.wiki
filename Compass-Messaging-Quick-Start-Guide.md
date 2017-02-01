@@ -29,4 +29,4 @@ Learn more about Messages in the [[Compass SDK Integration Guide]]
 - Check the device’s notification center to view push notifications
 - Launch the app to view in-app messages
 
-**NOTE**: In-app messages will only be shown after some communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push messages.
+**NOTE:** In-app messages will only be shown after some communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push notifications.
