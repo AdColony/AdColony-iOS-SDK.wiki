@@ -129,45 +129,7 @@ This code example illustrates how to obtain an `AdColonyNativeAdView` object usi
 }
 ```
 
-This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button. 
-
-===
-###Code Example - Pausing and Resuming###
-**ViewController.m**
-```objc
-#import <AdColony/AdColony.h>
-
-@implementation ViewController
-/* Class body ... */
-
-- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    //Resume the ad if our table view is going to display it
-    if ([cell isKindOfClass:[FeedCellAd class]]) {
-        FeedCellAd* adCell = (FeedCellAd*)cell;
-        NSLog(@"Resuming ad view");
-        [adCell resume];
-    }
-}
-
-- (void)tableView:(UITableView *)tableView didEndDisplayingCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    //Pause the ad if our table view has finished displaying it
-    if ([cell isKindOfClass:[FeedCellAd class]]) {
-        FeedCellAd* adCell = (FeedCellAd*)cell;
-        NSLog(@"Pausing ad view");
-        [adCell pause];
-    }
-}
-```
-Instant-Feed is designed for use within scrolling content on iOS. The intended user-experience is that the video will begin playing when first displayed, will pause when scrolled off screen, and will resume playing when scrolled back on screen. Unfortunately, because of limitations with the APIs of `UITableView`s and `UIScrollView`s, _your_ code *must* handle cases where the `AdColonyNativeAdView` moves off screen and back on again. You also need to handle the case where your view controller containing `AdColonyNativeAdView`s disappears and reappears. Whenever a cell or a view containing an `AdColonyNativeAdView` is scrolled off screen, you must call the `pause` method on the corresponding ad view. Likewise, whenever it is displayed back on screen, you must call the `resume` method. When using a `UITableViewController`, this is as simple as implementing the delegate methods in the example above.
-
-**Requirements**  
-In order to comply with contractual requirements regarding implementation and valid impressions, we require the following from Publishers:   
-
-1. The video player must be in a viewable area and nothing should be covering it.  
-2. The video should start/resume playing when 50% of the pixels are within the viewable area.  
-3. The video should pause as soon as > 50% of the pixels go out of the viewable area, in any direction.  
-
-**Note:** For those also developing for Android, the Android SDK automatically manages start/resume and pause behavior on that platform.   
+This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button.    
 
 ===
 ###Notes###
