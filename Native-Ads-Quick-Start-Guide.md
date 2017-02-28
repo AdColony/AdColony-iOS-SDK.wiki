@@ -132,7 +132,7 @@ This example illustrates how to configure the ad-specific information required t
 
 ===
 ###Pausing and Resuming###
-In previous versions of the iOS SDK, it was required that developers programmatically pause and resume their  AdColonyNativeAdViews when appropriate. This requirement has been removed in the 3.1 SDK.
+In previous versions of the iOS SDK, it was required that developers programmatically pause and resume their  AdColonyNativeAdViews when appropriate. This requirement has been removed in the 3.1 SDK. As of 3.1, AdColonyNativeAdViews will automatically pause when less than 50% of its pixels are visible and, in turn, enter playback when 50% (or more) pixels are visible.
 
 ===
 ###Notes###
