@@ -128,7 +128,11 @@ This code example illustrates how to obtain an `AdColonyNativeAdView` object usi
 }
 ```
 
-This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button.    
+This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button. 
+
+===
+###Pausing and Resuming###
+In previous versions of the iOS SDK, it was required that developers programmatically pause and resume their  AdColonyNativeAdViews when appropriate. This requirement has been removed in the 3.1 SDK.
 
 ===
 ###Notes###
