@@ -17,7 +17,6 @@ Once you've performed the required [[Xcode Project Setup]], you can display an A
 5. Use the `AdColonyNativeAdView` object's API to retrieve the ad-specific information required to flesh out your placement.
 6. Insert a sponsored content indicator into your placement.
 7. Insert the ad into your native user interface placement.
-8. Ensure that the native ad will pause and resume properly.
 
 ===
 ###Code Example - Configuration###
