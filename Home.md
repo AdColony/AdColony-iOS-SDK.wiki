@@ -16,7 +16,3 @@ AdColony delivers high-definition [Instant-Play™](https://github.com/AdColony/
 * [[Interstitial Ads Quick Start Quide]]
 * [[Rewarded Interstitial Ads Quick Start Guide]]
 * [[Native Ads Quick Start Guide]]
-* [[Compass Overview]]
-* [[Compass Messaging Quick Start Guide]]
-* [[Compass VIP Quick Start Guide]]
-* [[Compass SDK Integration Guide]]
