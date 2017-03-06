@@ -4,10 +4,10 @@ AdColony delivers high-definition [Instant-Play™](https://github.com/AdColony/
 
 ===
 ###Notes###
-* The AdColony 3.0 iOS SDK has been tested and certified for iOS 10.
-* The AdColony 3.0 iOS SDK is fully ATS-compatible.
-* The AdColony 3.0 iOS SDK compiles on iOS 6; however, video ads will only show on iOS 7 and above.
-* The AdColony 3.0 iOS SDK is not backwards compatible with any AdColony 2.0 integrations due to major API changes.
+* The AdColony 3.1 iOS SDK has been tested and certified for iOS 10.
+* The AdColony 3.1 iOS SDK is fully ATS-compatible.
+* The AdColony 3.1 iOS SDK compiles on iOS 6; however, video ads will only show on iOS 7 and above.
+* The AdColony 3.1 iOS SDK is not backwards compatible with any AdColony 2.0 integrations due to major API changes.
 
 ===
 ###Contents###
