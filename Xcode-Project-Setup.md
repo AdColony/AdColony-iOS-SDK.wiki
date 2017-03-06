@@ -11,7 +11,7 @@ pod 'AdColony'
 If you would like to install an older version of the SDK, and it is available in the [CocoaPod repository](https://github.com/CocoaPods/Specs/tree/master/Specs/AdColony), you can specify the distinct version number in your Podfile:
 
 ```
-pod 'AdColony', '3.0.4.1'
+pod 'AdColony', '3.0.6.3'
 ```
 
 Please see [below](Xcode-Project-Setup#configuring-supported-orientations) for additional integration requirements.
