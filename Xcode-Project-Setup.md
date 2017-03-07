@@ -86,22 +86,16 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 ```
 
 ===
-###Configuring App Transport Security (ATS) Settings###
-With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. In order to prevent your ads from being impacted by ATS, please add the following to your plist:
+###Disabling App Transport Security (ATS)###
+With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. In order to prevent your ads (and your revenue) from being impacted by ATS, please add the following to your plist:
 
 ```xml
 <key>NSAppTransportSecurity</key>
 <dict>
     <key>NSAllowsArbitraryLoads</key>
     <true/>
-    <key>NSAllowsLocalNetworking</key>
-    <true/>
-    <key>NSAllowsArbitraryLoadsInWebContent</key>
-    <true/>
 </dict>
 ```
-
-Adding the `NSAllowsArbitraryLoads` exception allows your ads to run on iOS 9 devices without being affected by ATS, while adding `NSAllowsArbitraryLocalNetworking` and `NSAllowsAribtraryLoadsInWebContent` ensures your ads are not affected by ATS while running on iOS 10 devices.
 
 ===
 ###Configuring URL Schemes###
