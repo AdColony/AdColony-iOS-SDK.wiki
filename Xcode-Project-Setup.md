@@ -1,7 +1,7 @@
-##iOS 10##
+## iOS 10 ##
 Please see [below](Xcode-Project-Setup#configuring-privacy-controls) for iOS-10-related changes to our integration instructions.
 
-##CocoaPods Installation##
+## CocoaPods Installation ##
 The easiest way to integrate AdColony into your Xcode project is through [CocoaPods](https://cocoapods.org). To get the latest version of our SDK, all you need to do is add the following to your project's Podfile:
 
 ```
@@ -16,7 +16,7 @@ pod 'AdColony', '3.0.6.3'
 
 Please see [below](Xcode-Project-Setup#configuring-supported-orientations) for additional integration requirements.
 
-##Non-CocoaPods Installation##
+## Non-CocoaPods Installation ##
 Integrating the AdColony SDK directly into your Xcode project requires a few tasks be completed:  
 
 1. Add the framework to your Xcode project.
@@ -27,16 +27,16 @@ Integrating the AdColony SDK directly into your Xcode project requires a few tas
 6. Configure the URL schemes the AdColony SDK uses.
 7. Configure privacy controls.
 
-===
-###Adding the Framework to Your Xcode Project###
+---
+### Adding the Framework to Your Xcode Project ###
 Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.  
 
 Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture. 
 
 [[assets/architectures.png]] 
 
-===
-###Linking the required dependencies###
+---
+### Linking the required dependencies ###
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
 * `libz.1.2.5.tbd`
 * `AdColony.framework`
@@ -56,16 +56,16 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 
 [[assets/frameworks.png]]
 
-===
-###Adding the Necessary Linker Flags###
+---
+### Adding the Necessary Linker Flags ###
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
 * `-ObjC`
 * `-fobjc-arc`
 
 [[assets/linker-flags.png]]
 
-===
-###Configuring Supported Orientations###
+---
+### Configuring Supported Orientations ###
 The AdColony SDK requires your app support all orientations globally. This requirement is in place because AdColony ads may be shown in any orientation, and our view controller needs your app to support that behavior. Please note that this requirement does not dictate that your app's interface support all orientations; you just have to override the global settings in your view controllers' `supportedInterfaceOrientations` method.
 
 The easiest way to satisfy this requirement is by selecting all possible orientations under the **General** tab of your Xcode target:
@@ -85,8 +85,8 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 }
 ```
 
-===
-###Disabling App Transport Security (ATS)###
+---
+### Disabling App Transport Security (ATS) ###
 With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. In order to prevent your ads (and your revenue) from being impacted by ATS, please disable it by adding the following to your plist:
 
 ```xml
@@ -97,8 +97,8 @@ With the release of iOS 9 Apple introduced ATS, which requires apps to make secu
 </dict>
 ```
 
-===
-###Configuring URL Schemes###
+---
+### Configuring URL Schemes ###
 With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API, which AdColony uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs). For example, one of our ad units could be for a new movie, and the associated DEC may present functionality to the user that allows them to send a tweet about it using the Twitter app. This kind of functionality is still possible in iOS 9, but publishers must enable it for the applications AdColony links to by authorizing each app’s URL scheme in their plist. Note that if the schemes are not added, users will be taken to the app’s website instead, which may result in an undesirable user experience - having to login to the site, for example. In order to enable deep-linking for the apps the AdColony SDK uses, please add the following entry to your app's plist:
 
 ```xml
@@ -111,8 +111,8 @@ With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API,
 </array>
 ```
 
-===
-###Configuring Privacy Controls###
+---
+### Configuring Privacy Controls ###
 In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to unlock rich, immersive experiences in the SDK that take advantage of these services, please add the following entry to your apps plist:
 
 ```xml
