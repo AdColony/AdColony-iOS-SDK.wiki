@@ -3,7 +3,7 @@
 AdColony delivers high-definition [Instant-Play™](https://github.com/AdColony/AdColony-iOS-SDK-3/wiki/Interstitial-Ads-Quick-Start-Quide) video ads that can be displayed anywhere within your application. AdColony contains [V4VC™](https://github.com/AdColony/AdColony-iOS-SDK-3/wiki/Rewarded-Interstitial-Ads-Quick-Start-Guide), a secure system for rewarding users of your app with virtual currency upon the completion of video plays. The AdColony SDK also provides [Instant-Feed™](https://github.com/AdColony/AdColony-iOS-SDK-3/wiki/Native-Ads-Quick-Start-Guide), a way to embed Instant-Play video advertisements into your app's content (native ads). 
 
 ---
-###Notes###
+### Notes ###
 * The AdColony 3.1 iOS SDK has been tested and certified for iOS 10.
 * The AdColony 3.1 iOS SDK is fully ATS-compatible.
 * The AdColony 3.1 iOS SDK compiles on iOS 6; however, video ads will only show on iOS 7 and above.
