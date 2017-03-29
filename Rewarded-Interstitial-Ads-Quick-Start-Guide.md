@@ -1,6 +1,6 @@
 Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, the SDK will grant the user virtual currency.
 
-###Instructions###
+### Instructions ###
 Once you've performed the required [[Xcode Project Setup]], you can display a rewarded AdColony interstitial ad and reward the user in six easy steps:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
@@ -9,14 +9,14 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 4. Request a rewarded interstitial from AdColony.
 5. Show the ad.
 
-===
-###Example - Configuring Your Zone for Rewards###
+---
+### Example - Configuring Your Zone for Rewards ###
 Set Zone Type to be Value Exchange/V4VC
 
 [[assets/v4vc-zone-config.png|alt=AdColony V4VC Zone Config]] 
  
-===
-###Code Example - Configuring the SDK with a Rewarded Zone###
+---
+### Code Example - Configuring the SDK with a Rewarded Zone ###
 Configure the AdColony SDK using the app and zone ID you created in the [control panel](http://clients.adcolony.com).
 ```objc
 #import <AdColony/AdColony.h>
@@ -41,8 +41,8 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 }
 ```
 
-===
-###Code Example - Requesting a Rewarded Interstitial###
+---
+### Code Example - Requesting a Rewarded Interstitial ###
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -68,8 +68,8 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 }
 ```
 
-===
-###Code Example - Showing the Rewarded Interstitial###
+---
+### Code Example - Showing the Rewarded Interstitial ###
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate.
 ```objc
 #import <AdColony/AdColony.h>
@@ -82,16 +82,16 @@ Using the AdColonyInterstitial object passed back via the success handler, trigg
 }
 ```
 
-===
-###Server-Side Rewards###
+---
+### Server-Side Rewards ###
 To provide security for your virtual currency economy, AdColony issues callbacks which use message hashing for security directly to your servers that handle your virtual currency. In order to reward your users with the virtual currency rewarded by AdColony, you should create a callback URL on your game’s server system. AdColony will pass URL parameters to your game’s server via this URL, which are then used to update a user’s virtual currency balance in your system. <br><br>
 In AdColony we have an option to enable client­-side handling of virtual currency. Please note that use of this option is not advised because there is no way to create a secure client-­side virtual currency system. While we do our best to obfuscate our client­-side system, it is not possible to ensure its security. If you are unable to use a server to manage your virtual currency system, contact support@adcolony.com for usage guidelines.
-####Step 1 - Configuring Your Zone for Server-side Rewards####
+#### Step 1 - Configuring Your Zone for Server-side Rewards ####
 To enable server-side rewards for your zone, you must disable the client-side setting in our portal. Please see below:
 
 [[assets/server-side-rewards.png|alt=Server-side Zone Config]]
 
-####Step 2 - Creating a callback URL####
+#### Step 2 - Creating a callback URL ####
 You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Note that this does not mean your callback URL cannot be over HTTPS. It just means there must not be a login (or something to that effect) via header or otherwise.
 
 The 3.x AdColony SDK is ATS-compatible. Therefore, we do not require that the app permit arbitrary loads in the plist. If your callback URL is HTTP-based, however, you will need to add an exception to your plist that excludes it from the restrictions of ATS:
@@ -114,7 +114,7 @@ The 3.x AdColony SDK is ATS-compatible. Therefore, we do not require that the ap
 
 Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
-####Step 3 - Handling the AdColony Callbacks####
+#### Step 3 - Handling the AdColony Callbacks ####
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:  
 
 [https://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[USER_ID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]  
@@ -189,7 +189,7 @@ PRIMARY KEY (`id`)
 To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.<br><br>
 After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
 
-####Step 4 - Configuring Your Server's Responses####
+#### Step 4 - Configuring Your Server's Responses ####
 You must ensure your server's response is appropriate based on the result of the transaction:<br>
 * "vc_success"
   * Transaction finished. Return this when the callback is received and user credited.
