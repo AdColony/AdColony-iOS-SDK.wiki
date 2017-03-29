@@ -9,8 +9,8 @@ AdColony delivers high-definition [Instant-Play™](https://github.com/AdColony/
 * The AdColony 3.1 iOS SDK compiles on iOS 6; however, video ads will only show on iOS 7 and above.
 * The AdColony 3.1 iOS SDK is not backwards compatible with any AdColony 2.0 integrations due to major API changes.
 
-===
-###Contents###
+---
+### Contents ###
 * [API Details](https://adcolony-www-common.s3.amazonaws.com/Appledoc/3.1.0/index.html)
 * [[Xcode Project Setup]]
 * [[Interstitial Ads Quick Start Quide]]
