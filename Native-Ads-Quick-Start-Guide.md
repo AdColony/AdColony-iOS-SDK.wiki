@@ -6,8 +6,8 @@ AdColony Instant-Feed is a native ad unit (requires iOS 7.0 and above) that allo
 
 Instant-Feed ads consist of two experiences: the first is the native experience where the AdColony SDK provides text, images, and a native video and engagement container that you use to construct your customized native ad experience. The second user experience is triggered if a user taps on the video container, at which point the AdColony SDK will display a full-screen interstitial ad automatically.
 
-===
-###Instructions###
+---
+### Instructions ###
 Once you've performed the required [[Xcode Project Setup]], you can display an AdColony Instant-Feed ads in your app by the following steps:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone IDs for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
@@ -18,8 +18,8 @@ Once you've performed the required [[Xcode Project Setup]], you can display an A
 6. Insert a sponsored content indicator into your placement.
 7. Insert the ad into your native user interface placement.
 
-===
-###Code Example - Configuration###
+---
+### Code Example - Configuration ###
 The sample app in our SDK package named AdColonyBasic demonstrates the configuration process, which works identically for Instant-Feed ads. 
 
 **AppDelegate.m**
@@ -43,8 +43,8 @@ The sample app in our SDK package named AdColonyBasic demonstrates the configura
 ```
 For most apps, the `application:didFinishLaunchingWithOptions:` method is the entry-point from `main`. This is where you'll configure AdColony using `configureWithAppID:zoneIDs:options:completion:` so that AdColony can start getting ads ready for display as soon as your app launches. It's important that you use *your* app's AdColony app ID and zone IDs, not the ones used by the sample apps. Don't forget to import the AdColony header!
 
-===
-###Code Example - Obtaining an AdColonyNativeAdView###
+---
+### Code Example - Obtaining an AdColonyNativeAdView ###
 **ViewController.m**
 ```objc
 #import <AdColony/AdColony.h>
@@ -92,8 +92,8 @@ For most apps, the `application:didFinishLaunchingWithOptions:` method is the en
 ```
 This code example illustrates how to obtain an `AdColonyNativeAdView` object using `[AdColony requestNativeAdViewInZone:size:options:viewController:success:failure:]`. You must pass a pointer to your UIViewController in which you will display the ad; in this example, that's `self`. It's important to note that not all ad requests succeed. In the case that the ad request is successful, the success block will be invoked. If the request fails, the failure block will be called. We recommend handling this situation by laying out your user interface as if there was no intention to display an ad. Do not leave a blank space in your user interface where the ad would have been displayed.
 
-===
-###Code Example - Configuring UI Components###
+---
+### Code Example - Configuring UI Components ###
 **ViewController.m**
 ```objc
 #import <AdColony/AdColony.h>
@@ -130,10 +130,10 @@ This code example illustrates how to obtain an `AdColonyNativeAdView` object usi
 
 This example illustrates how to configure the ad-specific information required to flesh out the user interface placement. This includes the advertiser's name and icon as well as the ad's title. The code also chooses a string to use to indicate to the user that the placement is an advertisement. It is recommended that all of these pieces of information are displayed in your placement, but we only require you to display the advertiser's name and the sponsored content indicator. These strings and images will be inserted into `UILabel`s and `UIImageView`s within the placement. The example then checks to see if the ad contains an engagement button and adjusts the engagement button's appearance to match the app. You must not change the text displayed by the engagement button. 
 
-===
-###Pausing and Resuming###
+---
+### Pausing and Resuming ###
 In previous versions of the iOS SDK, it was required that developers programmatically pause and resume their  AdColonyNativeAdViews when appropriate. This requirement has been removed in the 3.1 SDK. As of 3.1, AdColonyNativeAdViews will automatically pause when less than 50% of its pixels are visible and, in turn, enter playback when 50% (or more) pixels are visible.
 
-===
-###Notes###
+---
+### Notes ###
 The is a minimal example, please make note of the detailed comments in the `AdColonyNativeAdView.h` header file.
