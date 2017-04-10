@@ -87,7 +87,9 @@ Note you can also override the `application:supportedInterfaceOrientationsForWin
 
 ---
 ### Disabling App Transport Security (ATS) ###
-With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. In order to prevent your ads (and your revenue) from being impacted by ATS, please disable it by adding the following to your plist:
+With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, AdColony highly recommends disabling ATS in your application. Please note that, if you enable ATS, your application will receive a significant drop in ad revenue (up to 90%).
+
+In order to prevent your ads (and your revenue) from being impacted by ATS, please disable it by adding the following to your plist:
 
 ```xml
 <key>NSAppTransportSecurity</key>
