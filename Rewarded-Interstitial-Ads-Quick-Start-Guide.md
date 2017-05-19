@@ -118,6 +118,7 @@ At this time, AdColony highly recommends disabling ATS in your application. Plea
 </dict>
 ```xml
 
+---
 Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
 #### Step 3 - Handling the AdColony Callbacks ####
