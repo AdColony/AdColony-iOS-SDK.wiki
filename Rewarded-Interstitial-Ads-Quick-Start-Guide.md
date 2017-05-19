@@ -94,11 +94,16 @@ To enable server-side rewards for your zone, you must disable the client-side se
 #### Step 2 - Creating a callback URL ####
 You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Note that this does not mean your callback URL cannot be over HTTPS. It just means there must not be a login (or something to that effect) via header or otherwise.
 
-At this time, AdColony highly recommends disabling ATS in your application. Please note that, if you enable ATS, your application will receive a significant drop in ad revenue (up to 90%). If your application has enabled ATS, however, and you have a callback URL that is HTTP-based, you will need to add an exception to your plist that excludes it from the restrictions of ATS:
+At this time, AdColony highly recommends disabling ATS in your application. Please note that, if you enable ATS, your application will receive a significant drop in ad revenue **without proper exception keys** (up to 90%). If your application has enabled ATS, however, and you have a callback URL that is HTTP-based, you will need to add an exception to your plist that excludes it from the restrictions of ATS:
 
-```xml
 <key>NSAppTransportSecurity</key>
 <dict>
+<key>NSAllowsArbitraryLoads</key>
+<true/>
+<key>NSAllowsLocalNetworking</key>    
+<true/>
+<key>NSAllowsArbitraryLoadsInWebContent</key>
+<true/>
     <key>NSExceptionDomains</key>
 	<dict>
 		<key>yourserver.com</key>
@@ -110,7 +115,6 @@ At this time, AdColony highly recommends disabling ATS in your application. Plea
 		</dict>
 	</dict>
 </dict>
-```
 
 Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
