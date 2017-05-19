@@ -96,6 +96,7 @@ You must create a URL on your servers to receive the AdColony callback. The call
 
 At this time, AdColony highly recommends disabling ATS in your application. Please note that, if you enable ATS, your application will receive a significant drop in ad revenue **without proper exception keys** (up to 90%). If your application has enabled ATS, however, and you have a callback URL that is HTTP-based, you will need to add an exception to your plist that excludes it from the restrictions of ATS:
 
+```xml
 <key>NSAppTransportSecurity</key>
 <dict>
 <key>NSAllowsArbitraryLoads</key>
@@ -115,6 +116,7 @@ At this time, AdColony highly recommends disabling ATS in your application. Plea
 		</dict>
 	</dict>
 </dict>
+```xml
 
 Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
