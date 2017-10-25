@@ -37,12 +37,14 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `AdSupport.framework`
 * `AudioToolbox.framework`
 * `AVFoundation.framework`
+* `CoreMedia.framework`
 * `CoreTelephony.framework`
 * `EventKit.framework`
-* `JavaScriptCore.framework` (Set to Optional)
+* `JavaScriptCore.framework`
 * `MessageUI.framework`
-* `Social.framework`
-* `StoreKit.framework`
+* `MobileCoreServices.framework`
+* `Social.framework` (Set to Optional)
+* `StoreKit.framework` (Set to Optional)
 * `SystemConfiguration.framework`
 * `WatchConnectivity.framework` (Set to Optional)
 * `WebKit.framework` (Set to Optional)
