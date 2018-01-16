@@ -39,7 +39,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `AVFoundation.framework`
 * `CoreMedia.framework`
 * `CoreTelephony.framework`
-* `EventKit.framework`
+* `EventKit.framework` (Set to Optional)
 * `JavaScriptCore.framework`
 * `MessageUI.framework`
 * `MobileCoreServices.framework`
