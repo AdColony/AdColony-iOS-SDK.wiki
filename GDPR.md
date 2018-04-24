@@ -18,7 +18,7 @@ options.disableStoringPersonalInformation = TRUE;
 [AdColony configureWithAppID:/* App ID */ 
                      zoneIDs:@[/* Zone IDs */] 
                      options:options
-                  completion:^(NSArray<AdColonyZone*>* zones) {}];
+                  completion:^(NSArray<AdColonyZone *> *zones) {}];
 ```
 
 ---
@@ -42,5 +42,5 @@ AdColonyAppOptions *options = [AdColonyAppOptions new];
 [AdColony configureWithAppID:/* App ID */ 
                      zoneIDs:@[/* Zone IDs */] 
                      options:options
-                  completion:^(NSArray<AdColonyZone*>* zones) {}];
+                  completion:^(NSArray<AdColonyZone *> *zones) {}];
 ```
