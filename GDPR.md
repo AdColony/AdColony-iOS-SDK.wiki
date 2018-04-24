@@ -24,7 +24,7 @@ options.disableStoringPersonalInformation = TRUE;
 ---
 
 #### Versions 3.3.2 and Below ####
-If you are using the iOS SDK v3.3.2 or lower, you must use our [AdColonyAppOptions:setOption:withNumericValue:] method to pass this information with specific keys:<br>
+If you are using the iOS SDK v3.3.2 or lower, you must use our `[AdColonyAppOptions:setOption:withNumericValue:]` method to pass this information with specific keys:<br>
 * `forget_device` : boolean - Setting to inform AdColony and all downstream consumers to remove all sensitive personal data for this device.
 * `disable_processing` : boolean - Setting to disable processing of sensitive personal data within AdColony and all downstream consumers of that data.
 * `disable_storage` : boolean - Setting to disable storage of sensitive personal data within AdColony and all downstream consumers of that data.
