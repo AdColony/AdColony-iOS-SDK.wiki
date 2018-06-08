@@ -11,7 +11,7 @@ In the iOS SDK v3.3.4, we have added explicit methods to our AdColonyAppOptions 
 ##### Example Code ####
 ```objc
 AdColonyAppOptions *options = [AdColonyAppOptions new];
-options.gdprRequired = TRUE; // Indicates the GDPR requirement of the user. If it's true, the user's subject to the GDPR laws. If you set it to false, the value of consent string will be ignored.
+options.gdprRequired = TRUE; // Indicates the GDPR requirement of the user. If it's true, the user's subject to the GDPR laws.
 options.gdprConsentString = @"1"; // Your user's consent string. In this case, the user has given consent to store and process personal information.
 
 // Pass options object to AdColony in configure call
