@@ -1,4 +1,3 @@
-
 ## Step 1: Installation
 
 ### Option 1: CocoaPods ##
@@ -131,7 +130,7 @@ With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API,
 ```
 
 ---
-## Step 5: Configuring Privacy Controls ###
+## Step 5: Configuring Privacy Controls (Optional) ###
 In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to unlock rich, immersive experiences in the SDK that take advantage of these services, please add the following entry to your apps plist:
 
 ```xml
@@ -144,5 +143,3 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 <key>>NSMotionUsageDescription</key>
 <string>Some ad content may require access to accelerometer for interactive ad experience.</string>
 ```
-
-Please note that adding these keys is not necessary if your app is compiled with Xcode 7 (iOS 9 SDK).
