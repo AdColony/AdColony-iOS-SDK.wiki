@@ -127,7 +127,7 @@ You must make your URL respond appropriately to the AdColony callback. The forma
 
 Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony, you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.  
 
-The CUSTOM_ID field mentioned in the callback is populated from the AppOptions.UserId field. The UID field is an internal id. I will update the docs to clarify this.
+The CUSTOM_ID field mentioned in the callback is populated from the AppOptions.UserId field. The UID field is an internal id.
 
 It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.  
 
