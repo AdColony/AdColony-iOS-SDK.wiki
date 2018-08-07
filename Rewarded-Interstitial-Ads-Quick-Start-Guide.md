@@ -123,9 +123,11 @@ Once you have chosen this URL, you should input it in the video zone configurati
 #### Step 3 - Handling the AdColony Callbacks ####
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:  
 
-[https://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[USER_ID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]  
+[https://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[UID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]  
 
 Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony, you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.  
+
+The CUSTOM_ID field mentioned in the callback is populated from the AppOptions.UserId field. The UID field is an internal id. I will update the docs to clarify this.
 
 It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.  
 
