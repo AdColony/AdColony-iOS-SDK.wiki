@@ -133,8 +133,6 @@ With the release of iOS 9, Apple also restricted usage of the `canOpenURL:` API,
 In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to unlock rich, immersive experiences in the SDK that take advantage of these services, please add the following entry to your apps plist:
 
 ```xml
-<key>NSCalendarsUsageDescription</key>
-<string>Some ad content may create a calendar event.</string>
 <key>NSPhotoLibraryUsageDescription</key>
 <string>Some ad content may require access to the photo library.</string>
 <key>NSCameraUsageDescription</key>
