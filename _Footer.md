@@ -1,5 +1,3 @@
-<br>
-<br>
 <p align="center">
     Made with ❤️ in Seattle and Dallas
     <br>
