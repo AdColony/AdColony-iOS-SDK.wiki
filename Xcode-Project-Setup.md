@@ -9,7 +9,8 @@
 
 ## Step 1: Installation
 
-*Option 1: CocoaPods*
+**Option 1: CocoaPods**
+
 The easiest way to integrate AdColony into your Xcode project is through [CocoaPods](https://cocoapods.org). To get the latest version of our SDK, all you need to do is add the following to your project's Podfile:
 
 ```
@@ -18,7 +19,8 @@ pod 'AdColony'
 
 Please see [below](Xcode-Project-Setup#configuring-supported-orientations) for additional integration requirements.
 
-*Option 2: Non-CocoaPods*
+**Option 2: Non-CocoaPods**
+
 Integrating the AdColony SDK directly into your Xcode project requires a few tasks be completed:
 
 1. Add the framework to your Xcode project.
