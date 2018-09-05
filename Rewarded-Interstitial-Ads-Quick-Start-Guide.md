@@ -10,7 +10,7 @@
 Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, the SDK will grant the user virtual currency.
 
 ## Instructions ##
-Once you've performed the required [[Xcode Project Setup]], you can display a rewarded AdColony interstitial ad and reward the user in six easy steps:
+Once you've performed the required [[Xcode Project Setup]], you can display a rewarded AdColony interstitial ad and reward the user by:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
 2. Configure your zone for rewards.
