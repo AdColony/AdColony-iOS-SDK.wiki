@@ -125,13 +125,14 @@ At this time, AdColony highly recommends disabling ATS in your application. Plea
 Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
 #### Step 3 - Handling the AdColony Callbacks ####
+
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:  
 
-[https://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[UID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]  
+```[https://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[UID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]```
 
-Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony, you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.  
+Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony, you will need to add `&custom_id=[CUSTOM_ID]` to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.  
 
-The CUSTOM_ID field mentioned in the callback is populated from the AppOptions.UserId field. The UID field is an internal id.
+The CUSTOM_ID field mentioned in the callback is populated from the `AppOptions.UserId` field. The UID field is an internal id.
 
 It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.  
 
@@ -198,14 +199,15 @@ CREATE TABLE `AdColony_Transactions` (
 PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 ```
-To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.<br><br>
+To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.
+
 After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
 
 #### Step 4 - Configuring Your Server's Responses ####
 You must ensure your server's response is appropriate based on the result of the transaction:<br>
-* "vc_success"
+* `vc_success`
   * Transaction finished. Return this when the callback is received and user credited.
-* "vc_decline" or "vc_noreward"
+* `vc_decline` or `vc_noreward
   * Transaction finished. Return this when the uid is not valid or the security check is not passed.
 * Anything else
   * AdColony will periodically retry to contact your server with this transaction. This should only be used in the case of some error.
