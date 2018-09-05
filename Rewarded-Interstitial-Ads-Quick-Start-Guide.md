@@ -1,15 +1,15 @@
-### Contents ###
+## Contents ##
 * [API Details](https://adcolony-www-common.s3.amazonaws.com/Appledoc/3.3.4/index.html)
 * [[Xcode Project Setup]]
 * [[Interstitial Ads Quick Start Guide]]
-* [[Rewarded Interstitial Ads Quick Start Guide]]
+* Rewarded Interstitial Ads Quick Start Guide
 * [[GDPR]]
 
 ---
 
 Rewarded AdColony interstitial ads differ from regular interstitials in that they have virtual currency attached to them. When the user watches a rewarded ad, the SDK will grant the user virtual currency.
 
-### Instructions ###
+## Instructions ##
 Once you've performed the required [[Xcode Project Setup]], you can display a rewarded AdColony interstitial ad and reward the user in six easy steps:
 
 1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
@@ -24,7 +24,6 @@ Set Zone Type to be Value Exchange/V4VC
 
 [[assets/v4vc-zone-config.png|alt=AdColony V4VC Zone Config]] 
  
----
 ### Code Example - Configuring the SDK with a Rewarded Zone ###
 Configure the AdColony SDK using the app and zone ID you created in the [control panel](http://clients.adcolony.com).
 ```objc
@@ -91,8 +90,7 @@ Using the AdColonyInterstitial object passed back via the success handler, trigg
 }
 ```
 
----
-### Server-Side Rewards ###
+## Server-Side Rewards ##
 To provide security for your virtual currency economy, AdColony issues callbacks which use message hashing for security directly to your servers that handle your virtual currency. In order to reward your users with the virtual currency rewarded by AdColony, you should create a callback URL on your game’s server system. AdColony will pass URL parameters to your game’s server via this URL, which are then used to update a user’s virtual currency balance in your system. <br><br>
 In AdColony we have an option to enable client­-side handling of virtual currency. Please note that use of this option is not advised because there is no way to create a secure client-­side virtual currency system. While we do our best to obfuscate our client­-side system, it is not possible to ensure its security. If you are unable to use a server to manage your virtual currency system, contact support@adcolony.com for usage guidelines.
 #### Step 1 - Configuring Your Zone for Server-side Rewards ####
