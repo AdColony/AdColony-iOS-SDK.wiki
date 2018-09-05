@@ -1,9 +1,9 @@
 ## Contents ##
-* [API Details](https://adcolony-www-common.s3.amazonaws.com/Appledoc/3.3.4/index.html)
 * [[Xcode Project Setup]]
 * [[Interstitial Ads Quick Start Guide]]
 * Rewarded Interstitial Ads Quick Start Guide
 * [[GDPR]]
+* [API Details](https://adcolony-www-common.s3.amazonaws.com/Appledoc/3.3.4/index.html)
 
 ---
 
@@ -18,7 +18,6 @@ Once you've performed the required [[Xcode Project Setup]], you can display a re
 4. Request a rewarded interstitial from AdColony.
 5. Show the ad.
 
----
 ### Example - Configuring Your Zone for Rewards ###
 Set Zone Type to be Value Exchange/V4VC
 
@@ -49,7 +48,6 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 }
 ```
 
----
 ### Code Example - Requesting a Rewarded Interstitial ###
 ```objc
 #import <AdColony/AdColony.h>
@@ -76,7 +74,6 @@ Configure the AdColony SDK using the app and zone ID you created in the [control
 }
 ```
 
----
 ### Code Example - Showing the Rewarded Interstitial ###
 Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate.
 ```objc
