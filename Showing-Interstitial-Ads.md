@@ -14,17 +14,12 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 ```objc
 #import <AdColony/AdColony.h>
 
-@implementation AppDelegate
-
-/* Class body ... */
-
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    /* Method body ... */
 
     [AdColony configureWithAppID:/* App ID */ 
                          zoneIDs:@[/* Zone IDs */] 
                          options:nil
-                      completion:^(NSArray<AdColonyZone*>* zones) {}
+                      completion:^(NSArray<AdColonyZone *> *zones) {}
     ];
 
     return YES;
@@ -35,27 +30,16 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 Next, request an ad for a zone and setup the open/close callbacks if necessary. It's a good idea to store the ad object returned in the success handler for showing the ad later.
 
 ```objc
-#import <AdColony/AdColony.h>
+[AdColony requestInterstitialInZone:/* Zone ID */ options:nil success:^(AdColonyInterstitial *ad) {
+    ad.open = ^{
+    };
+    ad.close = ^{
+    };
 
-@implementation ViewController
-
-/* Class body ... */
-
-- (void)requestInterstitial {
-    [AdColony requestInterstitialInZone:/* Zone ID */ options:nil
-        success:^(AdColonyInterstitial* ad) {
-            ad.open = ^{
-            };
-            ad.close = ^{
-            };
-
-            self.ad = ad;
-        }
-        failure:^(AdColonyAdRequestError* error) {
-            NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
-        }
-     ];
-}
+    self.ad = ad;
+} failure:^(AdColonyAdRequestError *error) {
+    NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
+}];
 ```
 
 ## Step 3: Show the Interstitial Ad ##
@@ -63,13 +47,5 @@ Next, request an ad for a zone and setup the open/close callbacks if necessary. 
 Using the AdColonyInterstitial object passed back via the success handler, show your ad object when appropriate.
 
 ```objc
-#import <AdColony/AdColony.h>
-
-@implementation ViewController
-
-/* Class body ... */
-
--(void)showInterstitial {
-    [self.ad showWithPresentingViewController:self];
-}
+[self.ad showWithPresentingViewController:self];
 ```

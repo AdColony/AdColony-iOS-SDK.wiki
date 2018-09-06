@@ -16,22 +16,15 @@ As shown below, ensure the zone you wish to show rewarded ads from is set to V4V
 Within the configure success callback, add a reward callback to the appropriate zones.
 
 ```objc
-#import <AdColony/AdColony.h>
+[AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone IDs */] options:appOptions completion:^(NSArray<AdColonyZone *> *zones) {
+    AdColonyZone *zone = [zones firstObject];
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // Set the zone's reward handler block
+    zone.reward = ^(BOOL success, NSString *name, int amount) {
+        [self rewardUser];
+    };
 
-    [AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone IDs */] options:appOptions completion:^(NSArray<AdColonyZone *> *zones) {
-        AdColonyZone *zone = [zones firstObject];
-
-        // Set the zone's reward handler block
-        zone.reward = ^(BOOL success, NSString *name, int amount) {
-            [self rewardUser];
-        };
-
-    }];
-
-    return YES;
-}
+}];
 ```
 
 ## Rewarded App Options ##
@@ -64,23 +57,21 @@ appOptions.userID = "newuserid";
 If you would like to use our reward confirmation/results dialogs, you can send in this information via the AdColonyAdOptions object when the ad request is made:
 
 ```objc
+// Pass in options object when ad request is made
 AdColonyAdOptions *options = [AdColonyAdOptions new];
 options.showPrePopup = TRUE;
 options.showPostPopup = TRUE;
 
-// Pass in options object when ad request is made
-- (void)requestInterstitial {
-    [AdColony requestInterstitialInZone:/* Zone ID */ options:options success:^(AdColonyInterstitial *ad) {
-        ad.open = ^{
-        };
-        ad.close = ^{
-        };
+[AdColony requestInterstitialInZone:/* Zone ID */ options:options success:^(AdColonyInterstitial *ad) {
+    ad.open = ^{
+    };
+    ad.close = ^{
+    };
 
-        self.ad = ad;
-    } failure:^(AdColonyAdRequestError *error) {
-        NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
-    }];
-}
+    self.ad = ad;
+} failure:^(AdColonyAdRequestError *error) {
+    NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
+}];
 ```
 
 ## Server-Side Rewards ##
