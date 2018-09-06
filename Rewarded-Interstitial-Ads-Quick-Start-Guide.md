@@ -1,9 +1,8 @@
-## Contents ##
 * [[Xcode Project Setup]]
 * [[Interstitial Ads Quick Start Guide]]
 * Rewarded Interstitial Ads Quick Start Guide
 * [[GDPR]]
-* [API Details](https://adcolony-www-common.s3.amazonaws.com/Appledoc/3.3.4/index.html)
+* [[API Class Reference]]
 
 ---
 
