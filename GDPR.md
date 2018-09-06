@@ -7,7 +7,6 @@
 
 ---
 
-### Overview ###
 This documentation is provided for compliance with the European Union's General Data Protection Regulation (GDPR). If you are collecting consent from your users, you can make use of APIs discussed below to inform AdColony and all downstream consumers of this information. Please see our [GDPR FAQ](https://www.adcolony.com/gdpr/) for more information.
 
 ### Passing Consent via AdColonyAppOptions ###
