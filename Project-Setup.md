@@ -142,28 +142,3 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 
 ## Step 6: Gather Information From Your AdColony Account ##
 Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
-
-## Step 7: Disable ATS (Optional) ##
-At this time, AdColony highly recommends disabling ATS in your application. Please note that, if you enable ATS, your application will receive a significant drop in ad revenue **without proper exception keys** (up to 90%). If your application has enabled ATS, however, and you have a callback URL that is HTTP-based, you will need to add an exception to your plist that excludes it from the restrictions of ATS:
-
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-<key>NSAllowsArbitraryLoads</key>
-<true/>
-<key>NSAllowsLocalNetworking</key>    
-<true/>
-<key>NSAllowsArbitraryLoadsInWebContent</key>
-<true/>
-    <key>NSExceptionDomains</key>
-	<dict>
-		<key>yourserver.com</key>
-		<dict>
-			<key>NSIncludesSubdomains</key>
-			<true/>
-			<key>NSExceptionsAllowsInsecureHTTPLoads</key>
-			<true/>
-		</dict>
-	</dict>
-</dict>
-```
