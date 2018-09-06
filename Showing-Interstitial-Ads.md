@@ -6,17 +6,10 @@
 
 ---
 
-An AdColony interstitial ad is a video ad immediately followed by an endcard.
+Once you've performed the required project setup, you can display an AdColony interstitial ad in your app in a few easy steps:
 
-## Instructions ##
-Once you've performed the required [[Xcode Project Setup]], you can display an AdColony interstitial ad in your app in four easy steps:
+## Step 1: Configure AdColony ##
 
-1. Create or sign into your [AdColony account](http://clients.adcolony.com) and retrieve the AdColony app ID and AdColony zone ID for your app. For help, see [Setting Up Apps And Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones).
-2. Configure AdColony with your app and zone IDs.
-3. Request an interstitial from AdColony.
-4. Show the ad.
-
-### Code Example - Configuring AdColony ###
 Configure the AdColony SDK using the app and zone IDs you created in the [control panel](http://clients.adcolony.com).
 ```objc
 #import <AdColony/AdColony.h>
@@ -38,7 +31,9 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 }
 ```
 
-### Code Example - Requesting an Interstitial ###
+## Step 2: Request an Interstitial Ad ##
+Next, request an ad for a zone and setup the open/close callbacks if necessary. It's a good idea to store the ad object returned in the success handler for showing the ad later.
+
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -46,17 +41,15 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 
 /* Class body ... */
 
--(void)requestInterstitial {
+- (void)requestInterstitial {
     [AdColony requestInterstitialInZone:/* Zone ID */ options:nil
         success:^(AdColonyInterstitial* ad) {
             ad.open = ^{
-                NSLog(@"Ad opened");
             };
             ad.close = ^{
-                NSLog(@"Ad closed");
             };
 
-            _ad = ad;
+            self.ad = ad;
         }
         failure:^(AdColonyAdRequestError* error) {
             NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
@@ -65,8 +58,10 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 }
 ```
 
-### Code Example - Showing the Interstitial ###
-Using the AdColonyInterstitial object passed back via the success handler, trigger a fullscreen ad experience when appropriate.
+## Step 3: Show the Interstitial Ad ##
+
+Using the AdColonyInterstitial object passed back via the success handler, show your ad object when appropriate.
+
 ```objc
 #import <AdColony/AdColony.h>
 
@@ -75,6 +70,6 @@ Using the AdColonyInterstitial object passed back via the success handler, trigg
 /* Class body ... */
 
 -(void)showInterstitial {
-    [_ad showWithPresentingViewController:self];
+    [self.ad showWithPresentingViewController:self];
 }
 ```
