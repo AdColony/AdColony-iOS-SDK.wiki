@@ -1,8 +1,8 @@
 * Project Setup
-* [[Interstitial Ads Quick Start Guide]]
-* [[Rewarded Interstitial Ads Quick Start Guide]]
+* [[Showing Interstitial Ads]]
+* [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
-* [[API Class Reference]]
+* [[API Reference Guide]]
 
 ---
 
