@@ -47,7 +47,7 @@ If the user id changes at runtime (for example, if a new user logs in) you can u
 ```objc
 // Get current AdColonyAppOptions and change user id
 AdColonyAppOptions *appOptions = [AdColonyAppOptions new];
-appOptions.userID = "newuserid";
+appOptions.userID = @"newuserid";
 
 // Send new information to AdColony
 [AdColony setAppOptions:appOptions];
