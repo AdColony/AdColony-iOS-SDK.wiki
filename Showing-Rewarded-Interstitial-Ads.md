@@ -32,7 +32,7 @@ If you would like to set a custom user id to be passed to your server for reward
 
 ```objc
 AdColonyAppOptions *appOptions = [AdColonyAppOptions new];
-appOptions.userID = "newuserid";
+appOptions.userID = @"newuserid";
 
 // Pass options with user id set with configure
 [AdColony configureWithAppID:/* App ID */ 
