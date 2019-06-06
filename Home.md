@@ -5,3 +5,4 @@
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
 * [[SDK API Reference Guide]]
+* [Publisher Reporting API ](http://support.adcolony.com/wp-content/uploads/2019/03/AdColony-Publisher-Reporting-API-v2.3_Nov222016.docx)
