@@ -12,6 +12,8 @@
 
 ## 4.0.0
 
+### Deprecated
+
 We deprecated block based callbacks API in favor of delegate, it's still going to be available and working for at least a year (most likely until iOS 14 release), but if you're going to still use it you'll see deprecation warnings:
 
 ```objc
@@ -36,6 +38,8 @@ We deprecated block based callbacks API in favor of delegate, it's still going t
 ```
 
 ## 3.3.6
+
+### Deprecated
 
 ```objc
 // native ads has been deprecated, API will always respond with no-fill
