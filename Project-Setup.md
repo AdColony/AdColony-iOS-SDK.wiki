@@ -50,12 +50,12 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `JavaScriptCore.framework`
 * `MessageUI.framework`
 * `MobileCoreServices.framework`
+* `SafariServices.framework` (Set to Optional)
 * `Social.framework` (Set to Optional)
 * `StoreKit.framework` (Set to Optional)
 * `SystemConfiguration.framework`
 * `WatchConnectivity.framework` (Set to Optional)
 * `WebKit.framework` (Set to Optional)
-* `SafariServices.framework` (Set to Optional)
 
 [[assets/frameworks.png]]
 
