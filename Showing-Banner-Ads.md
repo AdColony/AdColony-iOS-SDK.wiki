@@ -51,7 +51,36 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 ## Step 2: Request banner ad ##
-Next, request an ad for a zone and display it
+
+Choose the size for banner ad that best fits space for an ad in your app. You can choose from one of predefined sizes:
+
+ - `kAdColonyAdSizeBanner` - Standard banner, 320x50
+ - `kAdColonyAdSizeMediumRectangle` - Medium rectangle, 300x250
+ - `kAdColonyAdSizeLeaderboard` - Leaderboard, 728x90
+ - `kAdColonyAdSizeSkyscraper` - Skyscraper, 160x600
+
+or define one yourself:
+```objc
+/* Objective-C */
+
+AdColonyAdSize adSize = AdColonyAdSizeMake(320, 75);
+
+// or
+
+AdColonyAdSize adSize = AdColonyAdSizeFromCGSize(myPlacementView.frame.size);
+```
+
+```swift
+/* Swift */
+
+let adSize = AdColonyAdSizeMake(320, 75)
+
+// or
+
+let adSize = AdColonyAdSizeFromCGSize(myPlacementView.frame.size)
+```
+
+Then request a banner and add it to the view:
 
 ```objc
 /* Objective-C */
