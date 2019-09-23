@@ -46,7 +46,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /* Class body ... */
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { (zones) in
+        AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { [weak self] (zones) in
             // configured
         }
         return true
