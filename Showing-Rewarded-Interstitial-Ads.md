@@ -252,7 +252,7 @@ if (!$userId) {
 
 // save transaction in database
 try {
-    $stmt = $connection->prepare('INSERT INTO AdColony_Transactions(`id`,`amount`,`name`,`user_id`,`time`) VALUES(?,?,?,?,UTC_TIMESTAMP())');
+    $stmt = $connection->prepare('INSERT INTO AdColony_Transactions(`id`,`amount`,`name`,`user_id`,`time`) VALUES(?,?,?,?,CURRENT_TIMESTAMP())');
     if ($stmt->execute([$id, $amount, $currency, $userId])) {
         echo 'vc_success';
     }
@@ -266,12 +266,12 @@ The MySQL database table referenced by the previous PHP sample can be created us
 
 ```mysql
 CREATE TABLE `AdColony_Transactions` (
-`id` bigint(20) NOT NULL default '0',
-`amount` int(11) default NULL,
-`name` enum('Currency Name 1') default NULL, `user_id` int(11) default NULL,
-`time` timestamp NULL default NULL,
-PRIMARY KEY (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+    `id` INT(10) UNSIGNED NOT NULL PRIMARY KEY,
+    `amount` INT(11) NOT NULL,
+    `name` ENUM('Coin1', 'Coin2') NOT NULL,
+    `user_id` INT(11) NOT NULL,
+    `time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.
