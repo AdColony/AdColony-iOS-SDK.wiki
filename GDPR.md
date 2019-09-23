@@ -22,10 +22,12 @@ A value of "1" implies the user has given consent to store and process personal 
 
 #### Code Example ####
 ```objc
+/* Objective-C */
+
 AdColonyAppOptions *options = [AdColonyAppOptions new];
 
 // Indicates the GDPR requirement of the user. If it's true, the user's subject to the GDPR laws.
-options.gdprRequired = TRUE;
+options.gdprRequired = YES;
 
 // Your user's consent string. In this case, the user has given consent to store and process personal information.
 options.gdprConsentString = @"1"; 
@@ -36,4 +38,21 @@ options.gdprConsentString = @"1";
                      options:options
                   completion:^(NSArray<AdColonyZone *> *zones) {}
 ];
+```
+
+```swift
+/* Swift */
+
+let options = AdColonyAppOptions()
+
+// Indicates the GDPR requirement of the user. If it's true, the user's subject to the GDPR laws.
+options.gdprRequired = true;
+
+// Your user's consent string. In this case, the user has given consent to store and process personal information.
+options.gdprConsentString = "1"; 
+
+// Pass options object to AdColony in configure call
+AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: options) { [weak self] (zones) in
+   // ...
+}
 ```

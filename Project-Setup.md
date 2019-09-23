@@ -1,5 +1,6 @@
 * Project Setup
 * [[Showing Interstitial Ads]]
+* [[Showing Banner Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
 * [[SDK API Reference Guide]]
@@ -10,6 +11,7 @@ There are a few quick steps that must be taken prior to integrating AdColony ads
 
 ## Step 1: Installation
 ### Option 1: CocoaPods ###
+
 The easiest way to integrate AdColony into your Xcode project is through [CocoaPods](https://cocoapods.org). To get the latest version of our SDK, all you need to do is add the following to your project's Podfile:
 
 ```
@@ -53,6 +55,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `SystemConfiguration.framework`
 * `WatchConnectivity.framework` (Set to Optional)
 * `WebKit.framework` (Set to Optional)
+* `SafariServices.framework` (Set to Optional)
 
 [[assets/frameworks.png]]
 
@@ -73,13 +76,29 @@ The easiest way to satisfy this requirement is by selecting all possible orienta
 Note that, instead of selecting all possible orientations under the **General** tab, you can also override the `application:supportedInterfaceOrientationsForWindow:` method of your **AppDelegate** class:
 
 ```objc
+/* Objective-C */
+
 #import <AdColony/AdColony.h>
 
 @implementation AppDelegate
 /* Class body ... */
 
 -(UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
-return UIInterfaceOrientationMaskAll;
+    return UIInterfaceOrientationMaskAll;
+}
+```
+
+
+```swift
+/* Swift */
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+/* Class body */
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        return .all
+    }
 }
 ```
 

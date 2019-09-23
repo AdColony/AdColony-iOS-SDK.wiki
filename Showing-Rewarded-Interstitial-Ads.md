@@ -1,5 +1,6 @@
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
+* [[Showing Banner Ads]]
 * Showing Rewarded Interstitial Ads
 * [[GDPR]]
 * [[SDK API Reference Guide]]
@@ -16,21 +17,51 @@ As shown below, ensure the zone you wish to show rewarded ads from is set to V4V
 Within the configure success callback, add a reward callback to the appropriate zones.
 
 ```objc
+/* Objective C */
+
+NSArray<String *> *rewardedZones = @[/* Rewarded Zone IDs */]
+__weak typeof(self) weakSelf = self;
 [AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone IDs */] options:appOptions completion:^(NSArray<AdColonyZone *> *zones) {
-    AdColonyZone *zone = [zones firstObject];
-
-    // Set the zone's reward handler block
-    zone.reward = ^(BOOL success, NSString *name, int amount) {
-        [self rewardUser];
-    };
-
+    for (AdColonyZone *zone in zones) {
+        if ([rewardedZones indexOfObjectIdenticalTo:zone.identifier] != NSNotFound) {
+            zone.reward = ^(BOOL success, NSString * _Nonnull name, int amount) {
+                if (success) {
+                    __strong typeof(weakSelf) self = weakSelf;
+                    [self rewardUserWithCoinsAmount:amount andCurrencyName:name];
+                }
+            }
+        }
+    }
 }];
 ```
+
+```swift
+/* Swift */
+
+let rewardedZones:Array<String> = [/* Rewarded Zone IDs */]
+AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { [weak self] (zones) in
+    for zone in zones {
+        if rewardedZones.contains(zone.identifier) {
+            zone.setReward = { [weak self] (success, name, amount) in
+                if success {
+                    self?.rewardUser(coinsAmount: amount, currencyName: name)
+                }
+            }
+        }
+    }
+}
+```
+
+
+
+
 
 ## Rewarded App Options ##
 If you would like to set a custom user id to be passed to your server for reward verification, you can set this via the AdColonyAppOptions object when configure is called initially at app launch:
 
 ```objc
+/* Objective C */
+
 AdColonyAppOptions *appOptions = [AdColonyAppOptions new];
 appOptions.userID = @"newuserid";
 
@@ -38,13 +69,29 @@ appOptions.userID = @"newuserid";
 [AdColony configureWithAppID:/* App ID */ 
                      zoneIDs:@[/* Zone IDs */] 
                      options:appOptions
-                  completion:^(NSArray<AdColonyZone *> *zones) {}
+                  completion:^(NSArray<AdColonyZone *> *zones) {
+                      // ...
+                  }
 ];
+```
+
+```objc
+/* Swift */
+
+let appOptions = AdColonyAppOptions()
+appOptions.userID = "newuserid"
+
+// Pass options with user id set with configure
+AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: appOptions) { [weak self] (zones) in
+    // ...
+}
 ```
 
 If the user id changes at runtime (for example, if a new user logs in) you can update this information via the setAppOptions:
 
 ```objc
+/* Objective-C */
+
 // Get current AdColonyAppOptions and change user id
 AdColonyAppOptions *appOptions = [AdColonyAppOptions new];
 appOptions.userID = @"newuserid";
@@ -53,25 +100,40 @@ appOptions.userID = @"newuserid";
 [AdColony setAppOptions:appOptions];
 ```
 
+```swift
+/* Swift */
+
+// Get current AdColonyAppOptions and change user id
+let appOptions = AdColonyAppOptions()
+appOptions.userID = "newuserid"
+
+// Send new information to AdColony
+AdColony.setAppOptions(appOptions)
+```
+
 ## Rewarded Ad Options ##
 If you would like to use our reward confirmation/results dialogs, you can send in this information via the AdColonyAdOptions object when the ad request is made:
 
 ```objc
+/* Objective C */
+
 // Pass in options object when ad request is made
 AdColonyAdOptions *options = [AdColonyAdOptions new];
-options.showPrePopup = TRUE;
-options.showPostPopup = TRUE;
+options.showPrePopup = YES;
+options.showPostPopup = YES;
 
-[AdColony requestInterstitialInZone:/* Zone ID */ options:options success:^(AdColonyInterstitial *ad) {
-    ad.open = ^{
-    };
-    ad.close = ^{
-    };
+[AdColony requestInterstitialInZone:/*Zone ID*/ options:option andDelegate:self];
+```
 
-    self.ad = ad;
-} failure:^(AdColonyAdRequestError *error) {
-    NSLog(@"Interstitial request failed with error: %@", [error localizedDescription]);
-}];
+```swift
+/* Swift */
+
+// Pass in options object when ad request is made
+let options = AdColonyAdOptions()
+options.showPrePopup = true
+options.showPostPopup = true
+
+AdColony.requestInterstitial(inZone: Ads.shared.currentZone, options: options, andDelegate: self)
 ```
 
 ## Server-Side Rewards ##
@@ -107,56 +169,100 @@ Even though it is not necessary to use PHP for your callback URL, for your conve
 ```php
 <?php
 
-    $MY_SECRET_KEY="Thiscomesfromadcolony.com";
+define('SECRET_KEY',  'Thiscomesfromadcolony.com');
 
-    $trans_id=mysql_real_escape_string($_GET['id']); 
-    $dev_id=mysql_real_escape_string($_GET['uid']); 
-    $amt=mysql_real_escape_string($_GET['amount']); 
-    $currency=mysql_real_escape_string($_GET['currency']); 
-    $verifier=mysql_real_escape_string($_GET['verifier']);
-    $custom_id = mysql_real_escape_string($_GET['custom_id']);
+define('DB_DSN',      'mysql:dbname=testdb;host=127.0.0.1');
+define('DB_USER',     'user');
+define('DB_PASSWORD', 'secretdbpassword');
 
-    //verify hash 
-    $test_string="".$trans_id.$dev_id.$amt.$currency.$MY_SECRET_KEY.$custom_id; 
-    $test_result=md5($test_string);
-    if($test_result!=$verifier)
-    {
-      echo"vc_decline";
-      die; 
+/**
+ * Fetch named $_GET argument safe way
+ * @param string $name argument name
+ * @return string
+ */
+function value($name) {
+    if (isset($_GET[$name]) && is_string($_GET[$name])) {
+        return $_GET[$name];
     }
+    return '';
+}
 
-    //check for a valid user 
-    $user_id=//get your internal user id from the device id here 
-    if(!$user_id)
-    {
-      echo"vc_decline";
-      die; 
+/**
+ * Response with error and end script
+ * @param string $reason failure reason
+ * @param bool $internalError whenever it's fatal internal error
+ */
+function error($reason, $internalError = false) {
+    if ($internalError) {
+        // log fatal error reason
+        //log_error("Error handling reward request: {$reason}")
+        header('HTTP/1.0 500 Internal error');
+    } else {
+        //log_debug("Reward request failed: {$reason}")
+        echo 'vc_declined';
     }
+    exit;
+}
 
-    //insert the new transaction 
-    $query="INSERT INTO AdColony_Transactions(id,amount,name,user_id,time)".
-      "VALUES($trans_id,$amt,'$currency',$user_id,UTC_TIMESTAMP())"; 
-    $result=mysql_query($query);
-    if(!$result)
-    {
-      //check for duplicate on insertion 
-      if(mysql_errno()==1062)
-      {
-        echo"vc_success";
-        die; 
-      }
-      //otherwise insert failed and AdColony should retry later 
-      else
-      {
-        echo"mysql error number".mysql_errno();
-        die; 
-      }
+/**
+ * Fetch user id bound to device identifier
+ * @param PDO $connection PDO connection object
+ * @param string $deviceId device identifier
+ * @return string|false user identifier or false if not found
+ */
+function userIdFromDeviceId($connection, $deviceId) {
+    // internally fetch user id, for example:
+    //return $connection->query('..')->fetchColumn();
+    return false;
+}
+
+
+// fetch GET request arguments
+$id       = value('id');
+$deviceId = value('uid');
+$amount   = value('amount');
+$currency = value('currency');
+$verifier = value('verifier');
+$customId = value('custom_id');
+
+// build verification string (md5 hash from GET arguments and SECRET_KEY salt)
+$secret   = constant('SECRET_KEY');
+$test     = md5("{$id}{$deviceId}{$amount}{$currency}{$secret}{$customId}");
+
+// check whether verifier string matches one built internally
+if ($test !== $verifier) {
+    error('Verification failed');
+}
+
+// connect to database
+try {
+    $connection = new PDO(DB_DSN, DB_USER, DB_PASSWORD, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+} catch (PDOException $e) {
+    error($e->getMessage(), true);
+}
+
+// fetch user id bound to device id
+$userId = userIdFromDeviceId($connection, $deviceId); // get your internal user id from device id
+if (!$userId) {
+    error("Can't find user with device {$deviceId}");
+}
+
+// save transaction in database
+try {
+    $stmt = $connection->prepare('INSERT INTO AdColony_Transactions(`id`,`amount`,`name`,`user_id`,`time`) VALUES(?,?,?,?,UTC_TIMESTAMP())');
+    if ($stmt->execute([$id, $amount, $currency, $userId])) {
+        echo 'vc_success';
     }
-    //award the user the appropriate amount and type of currency here 
-    echo"vc_success";
-?>
+} catch (PDOException $e) {
+    error($e->getMessage(), true);
+}
+
 ```
+
 The MySQL database table referenced by the previous PHP sample can be created using the following code:
+
 ```mysql
 CREATE TABLE `AdColony_Transactions` (
 `id` bigint(20) NOT NULL default '0',
@@ -166,6 +272,7 @@ CREATE TABLE `AdColony_Transactions` (
 PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 ```
+
 To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.
 
 After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.

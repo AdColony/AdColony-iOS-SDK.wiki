@@ -2,6 +2,7 @@
 
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
+* [[Showing Banner Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
 * [[SDK API Reference Guide]]
