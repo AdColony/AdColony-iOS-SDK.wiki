@@ -1,0 +1,47 @@
+* [[Project Setup]]
+* [[Showing Interstitial Ads]]
+* [[Showing Banner Ads]]
+* [[Showing Rewarded Interstitial Ads]]
+* [[GDPR]]
+* [[SDK API Reference Guide]]
+* Outdated APIs
+
+---
+
+# Outdated Symbols and APIs
+
+## 4.0.0
+
+We deprecated block based callbacks API in favor of delegate, it's still going to be available and working for at least a year (most likely until iOS 14 release), but if you're going to still use it you'll see deprecation warnings:
+
+```objc
+
+// requesting intestitial - use [AdColony requestInterstitialInZone:options:andDelegate:] instead
+[AdColony requestInterstitialInZone:/* Zone Id */ options:nil success:^(AdColonyInterstitial *ad) {
+    // ...
+} failure:^(AdColonyAdRequestError * _Nonnull error) {
+    // ...
+}];
+
+// interstitial callbacks - see AdColonyInterstitialDelegate methods
+[interstitial setOpen:^{ /* ... */ }]
+[interstitial setClick:^{ /* ... */ }];
+[interstitial setExpire:^{ /* ... */ }];
+[interstitial setClose:^{ /* ... */ }];
+[interstitial setLeftApplication:^{ /* ... */ }];
+
+// intestitial audio callbacks - use open/close delegate calls instead
+[interstitial setAudioStop:^{ /* ... */ }];
+[interstitial setAudioStart:^{ /* ... */ }];
+```
+
+## 3.3.6
+
+```objc
+// native ads has been deprecated, API will always respond with no-fill
+[AdColony requestNativeAdViewInZone:size:options:viewController:success:failure:];
+
+// intestitial audio callbacks - use open/close calls instead
+[interstitial setAudioStop:^{ /* ... */ }];
+[interstitial setAudioStart:^{ /* ... */ }];
+```

@@ -4,6 +4,7 @@
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
 * [[SDK API Reference Guide]]
+* [[Outdated APIs]]
 
 ---
 
@@ -16,6 +17,8 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 /* Objective-C */
 
 #import <AdColony/AdColony.h>
+
+
 
 @implementation AppDelegate
 /* Class body ... */
@@ -69,7 +72,6 @@ Next, request an ad for a zone and display it
 
 
 
-
 @implementation ViewController
 /* Class body ... */
 
@@ -111,6 +113,7 @@ Next, request an ad for a zone and display it
 /* Swift */
 
 import AdColony
+
 
 
 class ViewController: UIViewController, AdColonyAdViewDelegate {
@@ -184,6 +187,7 @@ You may like to receive some more events about the ad lifecycle, like when the a
 #import "ViewController.h"
 
 
+
 @interface ViewController() <AdColonyAdViewDelegate>
 // ...
 @end
@@ -217,6 +221,7 @@ You may like to receive some more events about the ad lifecycle, like when the a
 /* Swift */
 
 import AdColony
+
 
 
 class ViewController: UIViewController, AdColonyAdViewDelegate {

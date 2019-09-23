@@ -4,6 +4,7 @@
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
 * [[SDK API Reference Guide]]
+* [[Outdated APIs]]
 
 ---
 
@@ -56,6 +57,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 ## Step 2: Request an Interstitial Ad ##
+
+See [[Outdated APIs]] for changes.
+
 Next, request an ad for a zone and store interstitial object for later use.
 
 ```objc
