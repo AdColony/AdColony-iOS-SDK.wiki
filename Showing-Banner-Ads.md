@@ -24,7 +24,6 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 /* Class body ... */
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-
     [AdColony configureWithAppID:/* App ID */ 
                          zoneIDs:@[/* Zone IDs */] 
                          options:nil
@@ -32,7 +31,6 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
                           // configured
                       }
     ];
-
     return YES;
 }
 ```
