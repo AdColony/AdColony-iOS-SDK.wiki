@@ -19,7 +19,7 @@ The easiest way to integrate AdColony into your Xcode project is through [CocoaP
 pod 'AdColony'
 ```
 
-Please see [below](Xcode-Project-Setup#configuring-supported-orientations) for additional integration requirements.
+Please see [below](#step-2-configuring-supported-orientations) for additional integration requirements.
 
 ### Option 2: Non-CocoaPods ###
 Integrating the AdColony SDK directly into your Xcode project requires a few tasks be completed:
