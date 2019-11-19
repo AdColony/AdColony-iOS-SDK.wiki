@@ -7,4 +7,4 @@
 * [[GDPR]]
 * [[SDK API Reference Guide]]
 * [[Outdated APIs]]
-* [Publisher Reporting API ](http://support.adcolony.com/wp-content/uploads/2019/03/AdColony-Publisher-Reporting-API-v2.3_Nov222016.docx)
+* [Publisher Reporting API ](https://support.adcolony.com/wp-content/uploads/2019/07/AdColony-Publisher-Reporting-API-v2.3_Nov222016.pdf)
