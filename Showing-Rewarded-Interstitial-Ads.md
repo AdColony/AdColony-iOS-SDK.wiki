@@ -43,7 +43,7 @@ let rewardedZones:Array<String> = [/* Rewarded Zone IDs */]
 AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { [weak self] (zones) in
     for zone in zones {
         if rewardedZones.contains(zone.identifier) {
-            zone.setReward = { [weak self] (success, name, amount) in
+            zone?.setReward = { [weak self] (success, name, amount) in
                 if success {
                     self?.rewardUser(coinsAmount: amount, currencyName: name)
                 }
