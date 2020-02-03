@@ -104,7 +104,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 ## Step 3: Configuring App Transport Security (ATS) ##
-With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, AdColony highly recommends **disabling ATS** in your application. Please note that, **if you enable ATS and the ATS keys are NOT added as mentioned in option 2, your application will receive a significant drop in ad revenue (up to 90%).**
+With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, AdColony highly recommends **disabling ATS** in your application. Please note that, while AdColony fully supports HTTPS, some of our advertisers and 3rd party ad tracking providers do not. Therefore enabling ATS may result in a reduction in fill rate.
 
 From the options mentioned below, please choose either option for seemless ad delivery and monetization.
 
