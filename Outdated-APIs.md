@@ -10,6 +10,16 @@
 
 # Outdated Symbols and APIs
 
+## 4.1.5
+
+### Deprecated
+
+Deprecated property in the AdColonyAppOptions class used to set desired ad orientation.
+
+```objc
+@property (nonatomic, assign) AdColonyOrientation adOrientation;
+```
+
 ## 4.0.0
 
 ### Deprecated
