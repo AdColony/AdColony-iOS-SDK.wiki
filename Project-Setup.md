@@ -50,7 +50,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `CoreTelephony.framework`
 * `JavaScriptCore.framework`
 * `MessageUI.framework`
-* `MobileCoreServices.framework`
+* `CoreServices.framework`
 * `SafariServices.framework` (Set to Optional)
 * `Social.framework` (Set to Optional)
 * `StoreKit.framework` (Set to Optional)
