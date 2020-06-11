@@ -156,7 +156,7 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 <string>Some ad content may require access to the photo library.</string>
 <key>NSCameraUsageDescription</key>
 <string>Some ad content may access camera to take picture.</string>
-<key>>NSMotionUsageDescription</key>
+<key>NSMotionUsageDescription</key>
 <string>Some ad content may require access to accelerometer for interactive ad experience.</string>
 ```
 
