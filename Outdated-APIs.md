@@ -2,13 +2,22 @@
 * [[Showing Interstitial Ads]]
 * [[Showing Banner Ads]]
 * [[Showing Rewarded Interstitial Ads]]
-* [[GDPR]]
+* [[Privacy Laws]]
 * [[SDK API Reference Guide]]
 * Outdated APIs
 
 ---
 
 # Outdated Symbols and APIs
+
+## 4.2.0
+
+Deprecated GDPR specific methods in AdColonyAppOptions in favor of a more generic solution that allows for inclusion of information related to other privacy laws.
+
+```objc
+AdColonyAppOptions.gdprRequired = YES;
+AdColonyAppOptions.gdprConsentString = @"...";
+```
 
 ## 4.1.5
 
