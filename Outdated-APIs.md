@@ -10,6 +10,22 @@
 
 # Outdated Symbols and APIs
 
+## 4.3.0
+
+AdColonyNativeAdView
+
+```objc
+@interface AdColonyNativeAdView : UIView
+/* ... */
+@end
+```
+
+Zone type for native ads (in AdColonyZoneType enum)
+
+```objc
+AdColonyZoneTypeNative
+```
+
 ## 4.2.0
 
 Deprecated GDPR specific methods in AdColonyAppOptions in favor of a more generic solution that allows for inclusion of information related to other privacy laws.
