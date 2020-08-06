@@ -2,7 +2,7 @@
 * [[Showing Interstitial Ads]]
 * [[Showing Banner Ads]]
 * [[Showing Rewarded Interstitial Ads]]
-* GDPR
+* Privacy Laws
 * [[SDK API Reference Guide]]
 * [[Outdated APIs]]
 
@@ -65,8 +65,8 @@ We require the CCPA consent string to have one of the following:
 #### The IAB (CCPA) US Privacy String (passed via AdColonyAppOptions API) ####
 More information on the IAB US Privacy String can be found [here](https://github.com/InteractiveAdvertisingBureau/USPrivacy/blob/master/CCPA/US%20Privacy%20String.md#us-privacy-string-format).
 
-#### The IAB (CCPA) US Privacy String (passed via SharedPreferences) ####
-Similarly to GDPR, it is recommended storing the IAB (CCPA) US Privacy String in SharedPreferences. Our iOS SDK v4.2 will check SharedPreferences for the presence of this String, and will ingest it if found. 
+#### The IAB (CCPA) US Privacy String (passed via NSUserDefaults) ####
+Similarly to GDPR, it is recommended storing the IAB (CCPA) US Privacy String in NSUserDefaults. Our iOS SDK v4.2 will check NSUserDefaults for the presence of this String, and will ingest it if found. 
 
 More information can be found [here](https://github.com/InteractiveAdvertisingBureau/USPrivacy/blob/master/CCPA/USP%20API.md#in-app-support).
 
