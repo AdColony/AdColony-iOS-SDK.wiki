@@ -143,6 +143,10 @@ With release of iOS 11.3 Apple introduced a new way for install attribution hand
 <array>
     <dict>
         <key>SKAdNetworkIdentifier</key>
+        <string>4PFYVQ9L8R.skadnetwork</string>
+    </dict>
+    <dict>
+        <key>SKAdNetworkIdentifier</key>
         <string>YCLNXRL5PM.skadnetwork</string>
     </dict>
     <dict>
@@ -212,10 +216,6 @@ With release of iOS 11.3 Apple introduced a new way for install attribution hand
     <dict>
         <key>SKAdNetworkIdentifier</key>
         <string>2U9PT9HC89.skadnetwork</string>
-    </dict>
-    <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>4PFYVQ9L8R.skadnetwork</string>
     </dict>
 </array>
 ```
