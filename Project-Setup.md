@@ -136,7 +136,7 @@ If you still wish to keep ATS enabled with the integration, please add the follo
 
 ## Step 4: Configuring Ad Networks
 
-With release of iOS 11.3 Apple introduced a new way for install attribution handling. In order to enable us to use it add network IDs presented below to your `Info.plist` (full list of ad network IDs can be found [here](https://support.adcolony.com/helpdesk/network-ids-for-skadnetwork-ios-only/))
+With release of iOS 11.3 Apple introduced a new way for install attribution handling. In order to enable us to use it add network IDs presented below to your `Info.plist` (Ad Network IDs are case-sensitive. A full list of ad network IDs supported by AdColony can be found [here](https://support.adcolony.com/helpdesk/network-ids-for-skadnetwork-ios-only/))
 
 ```xml
 <key>SKAdNetworkItems</key>
