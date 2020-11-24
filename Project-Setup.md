@@ -270,4 +270,4 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 ```
 
 ## Step 7: Gather Information From Your AdColony Account ##
-Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
+Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](https://support.adcolony.com/helpdesk/web-dashboard-publisher-apps-zones-setup/)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
