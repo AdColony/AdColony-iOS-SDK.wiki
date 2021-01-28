@@ -10,6 +10,16 @@
 
 # Outdated Symbols and APIs
 
+## 4.5.0
+
+### Deprecated
+
+Synchronous collecSignals for OpenRTB in favour of asynchronous one.
+
+```objc
++ (NSString *)collectSignals;
+```
+
 ## 4.3.0
 
 AdColonyNativeAdView
