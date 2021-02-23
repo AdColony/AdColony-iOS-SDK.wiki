@@ -273,7 +273,6 @@ With release of iOS 11.3 Apple introduced a new way for install attribution hand
         <key>SKAdNetworkIdentifier</key>
         <string>uw77j35x4d.skadnetwork</string>
     </dict>
-
 </array>
 ```
 
