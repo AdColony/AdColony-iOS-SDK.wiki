@@ -41,7 +41,8 @@ Open **Target > Build Settings > Architectures** and confirm that your Xcode pro
 
 #### Linking the required dependencies ####
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
-* `libz.1.2.5.tbd`
+* `libz.tbd`
+* `libsqlite3.tbd`
 * `AdColony.framework`
 * `AdSupport.framework`
 * `AudioToolbox.framework`
@@ -51,14 +52,15 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `JavaScriptCore.framework`
 * `MessageUI.framework`
 * `CoreServices.framework`
-* `SafariServices.framework` (Set to Optional)
+* `SafariServices.framework`
 * `Social.framework` (Set to Optional)
 * `StoreKit.framework` (Set to Optional)
 * `SystemConfiguration.framework`
 * `WatchConnectivity.framework` (Set to Optional)
 * `WebKit.framework` (Set to Optional)
+* `AppTrackingTransparency.framework` (Set to Optional)
 
-[[assets/frameworks.png]]
+[[assets/frameworksv2.png]]
 
 #### Adding the Necessary Linker Flags ####
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
