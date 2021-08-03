@@ -10,6 +10,47 @@
 
 # Outdated Symbols and APIs
 
+## 4.7.0
+
+### Removed
+
+Block based callbacks API
+
+```objc
+
+// requesting intestitial - use [AdColony requestInterstitialInZone:options:andDelegate:] instead
+[AdColony requestInterstitialInZone:/* Zone Id */ options:nil success:^(AdColonyInterstitial *ad) {
+    // ...
+} failure:^(AdColonyAdRequestError * _Nonnull error) {
+    // ...
+}];
+
+// interstitial callbacks - see AdColonyInterstitialDelegate methods
+[interstitial setOpen:^{ /* ... */ }]
+[interstitial setClick:^{ /* ... */ }];
+[interstitial setExpire:^{ /* ... */ }];
+[interstitial setClose:^{ /* ... */ }];
+[interstitial setLeftApplication:^{ /* ... */ }];
+
+// intestitial audio callbacks - use open/close delegate calls instead
+[interstitial setAudioStop:^{ /* ... */ }];
+[interstitial setAudioStart:^{ /* ... */ }];
+```
+
+AdColonyNativeAdView
+
+```objc
+@interface AdColonyNativeAdView : UIView
+/* ... */
+@end
+```
+
+Zone type for native ads (in AdColonyZoneType enum)
+
+```objc
+AdColonyZoneTypeNative
+```
+
 ## 4.5.0
 
 ### Deprecated

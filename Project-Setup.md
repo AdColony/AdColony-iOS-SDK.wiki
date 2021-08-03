@@ -33,7 +33,7 @@ Integrating the AdColony SDK directly into your Xcode project requires a few tas
 7. Configure privacy controls.
 
 #### Adding the Framework to Your Xcode Project ####
-Copy `AdColony.framework` into your Xcode project and add it to all targets that will link AdColony.
+Copy `AdColony.xcframework` into your Xcode project and add it to all targets that will link AdColony.
 
 Open **Target > Build Settings > Architectures** and confirm that your Xcode project uses Base SDK version 9.0 or greater and that it does not use the `armv6` architecture.
 
@@ -43,7 +43,7 @@ Open **Target > Build Settings > Architectures** and confirm that your Xcode pro
 Add the following libraries and frameworks to **Target > Build Phases > Link Binary With Libraries**:
 * `libz.tbd`
 * `libsqlite3.tbd`
-* `AdColony.framework`
+* `AdColony.xcframework`
 * `AdSupport.framework`
 * `AudioToolbox.framework`
 * `AVFoundation.framework`
@@ -60,7 +60,7 @@ Add the following libraries and frameworks to **Target > Build Phases > Link Bin
 * `WebKit.framework` (Set to Optional)
 * `AppTrackingTransparency.framework` (Set to Optional)
 
-[[assets/frameworksv2.png]]
+[[assets/frameworksv3.png]]
 
 #### Adding the Necessary Linker Flags ####
 The AdColony SDK uses class loading, so you'll need to add the following linker flag to **Target > Build Settings > Linking > Other Linker Flags**:
