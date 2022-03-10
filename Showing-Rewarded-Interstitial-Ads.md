@@ -22,7 +22,7 @@ Within the configure success callback, add a reward callback to the appropriate 
 
 NSArray<String *> *rewardedZones = @[/* Rewarded Zone IDs */]
 __weak typeof(self) weakSelf = self;
-[AdColony configureWithAppID:/* App ID */ zoneIDs:@[/* Zone IDs */] options:appOptions completion:^(NSArray<AdColonyZone *> *zones) {
+[AdColony configureWithAppID:/* App ID */ options:appOptions completion:^(NSArray<AdColonyZone *> *zones) {
     for (AdColonyZone *zone in zones) {
         if ([rewardedZones indexOfObjectIdenticalTo:zone.identifier] != NSNotFound) {
             zone.reward = ^(BOOL success, NSString * _Nonnull name, int amount) {
@@ -40,7 +40,7 @@ __weak typeof(self) weakSelf = self;
 /* Swift */
 
 let rewardedZones:Array<String> = [/* Rewarded Zone IDs */]
-AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { [weak self] (zones) in
+AdColony.configure(withAppID: /* App ID */, options: nil) { [weak self] (zones) in
     for zone in zones {
         if rewardedZones.contains(zone.identifier) {
             zone?.setReward = { [weak self] (success, name, amount) in
@@ -68,7 +68,6 @@ appOptions.userID = @"newuserid";
 
 // Pass options with user id set with configure
 [AdColony configureWithAppID:/* App ID */ 
-                     zoneIDs:@[/* Zone IDs */] 
                      options:appOptions
                   completion:^(NSArray<AdColonyZone *> *zones) {
                       // ...
@@ -83,7 +82,7 @@ let appOptions = AdColonyAppOptions()
 appOptions.userID = "newuserid"
 
 // Pass options with user id set with configure
-AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: appOptions) { [weak self] (zones) in
+AdColony.configure(withAppID: /* App ID */, options: appOptions) { [weak self] (zones) in
     // ...
 }
 ```

@@ -25,7 +25,6 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     [AdColony configureWithAppID:/* App ID */ 
-                         zoneIDs:@[/* Zone IDs */] 
                          options:nil
                       completion:^(NSArray<AdColonyZone *> *zones) {
                           // configured
@@ -46,7 +45,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /* Class body ... */
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { [weak self] (zones) in
+        AdColony.configure(withAppID: /* App ID */, options: nil) { [weak self] (zones) in
             // configured
         }
         return true

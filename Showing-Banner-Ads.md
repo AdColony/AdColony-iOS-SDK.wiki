@@ -25,7 +25,6 @@ Configure the AdColony SDK using the app and zone IDs you created in the [contro
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     [AdColony configureWithAppID:/* App ID */ 
-                         zoneIDs:@[/* Zone IDs */] 
                          options:nil
                       completion:^(NSArray<AdColonyZone *> *zones) {
                           // configured
@@ -42,7 +41,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /* Class body ... */
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        AdColony.configure(withAppID: /* App ID */, zoneIDs: /* Zone IDs */, options: nil) { [weak self] (zones) in
+        AdColony.configure(withAppID: /* App ID */, options: nil) { [weak self] (zones) in
             // configured
         }
         return true
@@ -155,6 +154,120 @@ class ViewController: UIViewController, AdColonyAdViewDelegate {
     }
 
     // MARK:- AdColony AdView Delegate
+
+    // handle new banner
+    func adColonyAdViewDidLoad(_ adView: AdColonyAdView) {
+        if let oldBanner = self.banner {
+            // remove previous banner if exists
+            oldBanner.destroy()
+        }
+        
+        // you can set AdView size to be the same as placement size
+        // AdView will take care about banner centering
+        let placementSize = self.bannerPlacement.frame.size
+        adView.frame = CGRect(x: 0, y: 0, width: placementSize.width, height: placementSize.height)
+
+        // add banner to view
+        self.bannerPlacement.addSubview(adView)
+
+        // store banner reference to be able to clear it later
+        self.banner = adView
+    }
+    
+    // handler banner loading failure
+    func adColonyAdViewDidFail(toLoad error: AdColonyAdRequestError) {
+        print("Banner request failed with error: \(error.localizedDescription) and suggestion: \(error.localizedRecoverySuggestion!)")
+    }
+}
+
+
+```
+
+Without UIViewController at the time of request:
+
+```objc
+/* Objective-C */
+
+#import <AdColony/AdColony.h>
+#import "ViewController.h"
+
+
+
+@interface ViewController() <AdColonyAdViewAdvancedDelegate>
+
+@property (nonatomic, weak) AdColonyAdView *banner;
+@property (nonatomic, weak) IBOutlet UIView *bannerPlacement;
+
+@end
+
+
+
+@implementation ViewController
+/* Class body ... */
+
+// request banner ad
+- (void)requestBanner {
+    [AdColony requestAdViewInZone:/* Zone ID */ withSize:kAdColonyAdSizeBanner options:nil andDelegate:self];
+}
+
+#pragma mark - AdColony AdView Delegate
+
+// provide host view controller
+- (UIViewController *)adColonyAdViewHostViewController:(AdColonyAdView *)adView {
+    return self;
+}
+
+// handle new banner
+- (void)adColonyAdViewDidLoad:(AdColonyAdView *)adView {
+    if (self.banner) {
+        // remove previous banner if exists
+        [self.banner destroy];
+    }
+    
+    // you can set AdView size to be the same as placement size
+    // AdView will take care about banner centering
+    CGRect placementSize = self.bannerPlacement.frame.size
+    adView.frame = CGRectMake(0, 0, placementSize.width, placementSize.height);
+
+    // add banner to view
+    [self.bannerPlacement addSubview:adView];
+
+    // store banner reference to be able to clear it later
+    self.banner = adView;
+}
+
+// handler banner loading failure
+- (void)adColonyAdViewDidFailToLoad:(AdColonyAdRequestError *)error {
+    NSLog(@"Banner request failed with error: %@ and suggestion: %@", error.localizedDescription, error.localizedRecoverySuggestion);
+}
+
+@end
+```
+
+```swift
+/* Swift */
+
+import AdColony
+
+
+
+class ViewController: UIViewController, AdColonyAdViewAdvancedDelegate {
+
+    weak var banner:AdColonyAdView?
+    @IBOutlet weak var bannerPlacement:UIView!
+
+    /* Class body ... */
+
+    func requestBanner() {
+        AdColony.requestAdView(inZone: /* Zone ID */, with: kAdColonyAdSizeBanner, options: nil, andDelegate: self)
+    }
+
+    // MARK:- AdColony AdView Delegate
+    
+    // provide host view controller
+    func adColonyAdViewHostViewController(_ adView: AdColonyAdView) -> UIViewController {
+    	return self
+    }
 
     // handle new banner
     func adColonyAdViewDidLoad(_ adView: AdColonyAdView) {

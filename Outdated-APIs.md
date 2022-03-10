@@ -10,6 +10,16 @@
 
 # Outdated Symbols and APIs
 
+## 4.8.0
+
+### Deprecated
+
+Configure method that takes array of zone ids in favour of zoneless one.
+
+```objc
++ (void)configureWithAppID:(NSString *)appID zoneIDs:(NSArray<NSString *> *)zoneIDs options:(nullable AdColonyAppOptions *)options completion:(nullable void (^)(NSArray<AdColonyZone *> *zones))completion
+```
+
 ## 4.7.0
 
 ### Removed
